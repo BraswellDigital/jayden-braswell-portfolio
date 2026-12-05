@@ -1,0 +1,8 @@
+# Enough to run the test suite (verified)
+pytest
+numpy
+pillow
+soundfile
+# Needed for full renders (not pinned; not re-verified from a clean checkout)
+# kokoro
+# faster-whisper

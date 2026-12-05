@@ -1,0 +1,123 @@
+{
+  "vesper": {
+    "name": "Vesper",
+    "tagline": "your possessive secretary for money secrets",
+    "archetype": "teasing secretary",
+    "voice": "af_heart,af_kore",
+    "speed": 0.95,
+    "background": "office",
+    "palette": {
+      "skin": [
+        246,
+        214,
+        196,
+        255
+      ],
+      "hair": [
+        92,
+        44,
+        84,
+        255
+      ],
+      "suit": [
+        52,
+        52,
+        66,
+        255
+      ],
+      "shirt": [
+        240,
+        236,
+        230,
+        255
+      ],
+      "iris": [
+        214,
+        140,
+        40,
+        255
+      ],
+      "lip": [
+        176,
+        52,
+        78,
+        255
+      ],
+      "accent": [
+        176,
+        52,
+        78,
+        255
+      ],
+      "glasses": true
+    }
+  },
+  "rook": {
+    "name": "Madame Rook",
+    "tagline": "the boss who guards your wallet",
+    "archetype": "noir boss mentor",
+    "voice": "af_kore,af_nicole",
+    "speed": 0.92,
+    "background": "citynight",
+    "palette": {
+      "skin": [
+        232,
+        196,
+        170,
+        255
+      ],
+      "hair": [
+        24,
+        22,
+        28,
+        255
+      ],
+      "suit": [
+        20,
+        70,
+        74,
+        255
+      ],
+      "shirt": [
+        28,
+        28,
+        34,
+        255
+      ],
+      "iris": [
+        90,
+        170,
+        150,
+        255
+      ],
+      "lip": [
+        140,
+        30,
+        50,
+        255
+      ],
+      "accent": [
+        212,
+        175,
+        55,
+        255
+      ],
+      "glasses": false
+    }
+  },
+  "duval": {
+    "name": "Miss Duval",
+    "full_name": "Miss Seraphine Duval",
+    "tagline": "a Southern Gothic belle who guards your money",
+    "archetype": "southern gothic belle",
+    "voice": "af_bella,af_nicole",
+    "speed": 0.86,
+    "rig": "delphine",
+    "hud_style": "retro",
+    "hud_name": "MISS DUVAL",
+    "background": "balcony",
+    "music": "noir_night",
+    "vrm": "assets/vrm/delphine.vrm",
+    "vrm_test": "assets/vrm/samples/Seed-san.vrm"
+  }
+}
