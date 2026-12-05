@@ -1,0 +1,35 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+cookies*
+*session*
+*token*
+credentials*
+
+# data and outputs
+data/
+outputs/
+out/
+work/
+*.csv
+!sample_data/*.csv
+!**/sample_data/*.csv
+
+# caches and environments
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# media renders
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.vrm
+*.blend
