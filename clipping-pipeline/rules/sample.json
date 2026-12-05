@@ -1,0 +1,17 @@
+{
+ "campaign": "Sample Campaign (made-up)",
+ "streamer": "Sample Streamer",
+ "name_variants": ["Sample Streamer", "SampleStreamer"],
+ "name_required_in_caption_or_overlay": true,
+ "required_hashtags": ["#SampleStreamer"],
+ "platforms_we_use": ["tiktok", "youtube"],
+ "max_len_s": 35,
+ "japanese_text_banned": true,
+ "footage": {
+  "rule_text": "sample rule: footage must start after the 600 second mark of source 1001",
+  "vods": {
+   "1001": {"min_offset_s": 600},
+   "1002": {}
+  }
+ }
+}
