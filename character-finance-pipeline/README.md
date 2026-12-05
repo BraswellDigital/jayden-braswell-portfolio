@@ -58,7 +58,7 @@ A full render also needs Kokoro and faster-whisper installed and the generated a
 
 Measured on 5 December 2026:
 
-- 38 tests pass (`python -m pytest -q tests`, 4 seconds).
+- 38 tests pass (`python -m pytest -q tests`, 4 seconds). The full log is in [results/pytest_2026-12-05.txt](results/pytest_2026-12-05.txt).
 - About 2,900 lines of Python across 29 files in this folder, including tests.
 - 10 finished videos rendered from 10 script files. All are 1080x1920 at 30 fps, under 8 MB (largest 7.82 MB) and under 60 seconds (longest 57.5 s).
 - Every character, background, sound effect and music track is generated from code in this repo, so there are no third-party asset licenses to track beyond the fonts and the TTS model.

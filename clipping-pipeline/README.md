@@ -47,7 +47,7 @@ The encoder tests need ffmpeg and ffprobe on your PATH and take about 40 seconds
 
 Measured on 5 December 2026:
 
-- 19 tests pass on the code in this folder (15 rule, ledger and hook tests, 4 encoder tests).
+- 19 tests pass on the code in this folder (15 rule, ledger and hook tests, 4 encoder tests). The full log is in [results/pytest_2026-12-05.txt](results/pytest_2026-12-05.txt).
 - In the full private pipeline, 48 tests pass (about 2,350 lines of Python including tests), and 13 upload files made by it are all 1080x1920 at 30 fps and between 7.6 and 7.9 MB. I verified those on my machine; the private code is not in this repo.
 - The 15 rule tests here were rewritten for the sample campaign. They exercise the same logic as the private tests.
 
