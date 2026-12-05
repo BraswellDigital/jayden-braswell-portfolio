@@ -1,0 +1,4 @@
+date,company,role,pay,hours,location,commute note,URL,status,follow-up date,hours_promised,weekly_gross_est,commute_cost_week,weekly_net_of_commute,hours_guaranteed,tuition_benefit_note
+2026-01-05,Example Logistics Co (SAMPLE),Warehouse Associate,$17.00/hr,"20-25/wk, evenings",Sampletown,about 15 min,https://example.com/jobs/1,applied (sample),2026-01-19,22,374,18,356,no,none listed
+2026-01-05,Sample Parts Supply (SAMPLE),Parts Specialist,$15.50/hr,"25/wk, weekends",Sampletown,about 20 min,https://example.com/jobs/2,skipped-requires own vehicle (sample),,,,,,,
+2026-01-06,Demo Grocery (SAMPLE),Stocker,$14.00/hr,"20/wk, nights",Exampleville,about 25 min,https://example.com/jobs/3,found (sample),2026-01-20,20,280,24,256,no,tuition program listed
