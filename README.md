@@ -19,4 +19,4 @@ Each folder has its own README: the problem, how it works, results I can verify 
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+All rights reserved. See [LICENSE](LICENSE).
