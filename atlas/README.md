@@ -1,6 +1,6 @@
 # Atlas: modular analytics platform
 
-Atlas is my largest project: a set of Python repositories built around one idea, that a system which touches money, data and AI should prove its own safety with tests instead of promises. The source code is private. This folder shows the architecture, a design spec and the verified test results.
+Atlas is my largest project: a set of Python repositories built around one idea, that a system which touches money, data and AI should back up its safety claims with automated tests instead of promises. The source code is private. This folder shows the architecture, a design spec and the verified test results.
 
 | Repository | Role | Size | Tests |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Atlas Core follows a ports-and-adapters design with one dependency-injection con
 
 ## What I'm proudest of
 
-- **Safety proven by tests.** A guardrail test shows that order execution is structurally absent from Alpha, not just switched off. It parses the code for order-shaped functions, checks that no brokerage SDK is a dependency, and checks that every outbound network call targets an allowlisted host. Each check is paired with a deliberately broken fixture that must fail, so the check is shown to catch violations.
+- **Research only, with automated safety checks.** Alpha is built to research and paper-trade, never to place real orders. Guardrail tests parse the code for order-shaped functions, check that no brokerage SDK is a dependency, and check that every outbound network call targets an allowlisted host. Each check is paired with a deliberately broken fixture that must fail, so the check is shown to catch violations. These checks reduce the risk but are not a formal proof.
 - **Pre-registered predictions.** The prediction ledger makes me write a hypothesis down before looking at outcomes, and it is append-only. Results are measured with Benjamini-Hochberg multiple-comparison correction, Wilson confidence bounds and Brier scoring, so a lucky streak cannot pass as skill. The design is in [docs/atlas-alpha-prediction-ledger-design.md](docs/atlas-alpha-prediction-ledger-design.md).
 - **Prompt-injection fence.** Text from outside (filings, news, posts) is fenced before it reaches a language model, and the fence has its own test suite.
 - **Honest data handling.** Feeds that look stuck, late entries and failed network calls are detected and reported instead of silently filled in.
