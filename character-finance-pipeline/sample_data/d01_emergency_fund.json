@@ -1,0 +1,109 @@
+{
+  "id": "d01_emergency_fund",
+  "persona": "duval",
+  "background": "parlor",
+  "music": "noir_night",
+  "topic": "emergency fund basics",
+  "hook_text": "Where is your emergency fund, sugar?",
+  "shorts_title": "How to build an emergency fund (Miss Duval insists)",
+  "hud_bars": [
+    "TRUST",
+    "TEMPER",
+    "SAVINGS"
+  ],
+  "hud_start": {
+    "TRUST": 0.5,
+    "TEMPER": 0.3,
+    "SAVINGS": 0.1
+  },
+  "lines": [
+    {
+      "text": "A flat tire wiped out your whole month? Sugar, where is your emergency fund?",
+      "emotion": "scandalized",
+      "gesture": "fan",
+      "keywords": [
+        "emergency"
+      ],
+      "sfx": "whoosh",
+      "hud": {
+        "TEMPER": 0.7,
+        "TRUST": 0.35
+      }
+    },
+    {
+      "text": "An emergency fund is money you keep only for real surprises. A car repair, a doctor bill, a lost job.",
+      "emotion": "smug",
+      "keywords": [
+        "surprises"
+      ]
+    },
+    {
+      "text": "Start small. Even a little each payday adds up. Then build toward three to six months of basic expenses.",
+      "emotion": "sweet",
+      "keywords": [
+        "small",
+        "three",
+        "six"
+      ],
+      "hud": {
+        "SAVINGS": 0.4,
+        "TRUST": 0.6
+      }
+    },
+    {
+      "text": "Aim for at least three months, or my TEMPER bar starts climbing.",
+      "emotion": "angry",
+      "gesture": "hip",
+      "keywords": [
+        "TEMPER"
+      ],
+      "hud": {
+        "TEMPER": 1.0
+      }
+    },
+    {
+      "text": "Park it in a separate high-yield savings account at an FDIC-insured bank, so it earns interest and stays out of reach.",
+      "say": "Park it in a separate high-yield savings account at a bank insured by the F D I C, so it earns interest and stays out of reach.",
+      "emotion": "sweet",
+      "gesture": "lean",
+      "keywords": [
+        "separate",
+        "FDIC-insured"
+      ],
+      "hud": {
+        "SAVINGS": 0.8,
+        "TRUST": 0.85,
+        "TEMPER": 0.3
+      }
+    },
+    {
+      "text": "Follow, darlin'. I keep a close eye on what's mine. Not financial advice.",
+      "emotion": "smug",
+      "gesture": "wink",
+      "keywords": [
+        "mine"
+      ]
+    }
+  ],
+  "caption": "A flat tire is a surprise. A sale is NOT. 😤 Start small, then build three to six months of basic expenses somewhere you can't swipe it. What's your cushion goal, sugar? 👀",
+  "hashtags": [
+    "#emergencyfund",
+    "#savingmoney",
+    "#highyieldsavings",
+    "#financetok"
+  ],
+  "sources": [
+    {
+      "claim": "Start an emergency fund small and build it over time",
+      "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
+    },
+    {
+      "claim": "Common guideline: 3 to 6 months of expenses",
+      "url": "https://www.experian.com/blogs/ask-experian/how-much-emergency-fund-should-i-have/"
+    },
+    {
+      "claim": "FDIC insures deposits up to $250,000 per depositor, per insured bank, per ownership category",
+      "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance"
+    }
+  ]
+}

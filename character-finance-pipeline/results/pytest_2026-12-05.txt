@@ -1,0 +1,48 @@
+# pytest run, 2026-12-05, Python 3.10.12, Linux VM
+# command: python -m pytest -v tests
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /tmp/tv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/repo/character-finance-pipeline
+collecting ... collected 38 items
+
+tests/test_align.py::test_exact_match_keeps_times PASSED                 [  2%]
+tests/test_align.py::test_misheard_word_gets_interpolated_time PASSED    [  5%]
+tests/test_align.py::test_no_whisper_words_spreads_evenly PASSED         [  7%]
+tests/test_encode.py::test_bitrate_budget_math PASSED                    [ 10%]
+tests/test_encode.py::test_longer_video_lower_bitrate PASSED             [ 13%]
+tests/test_encode.py::test_rejects_over_60s PASSED                       [ 15%]
+tests/test_encode.py::test_two_pass_hits_size PASSED                     [ 18%]
+tests/test_hud_retro.py::test_fit_returns_none_when_impossible PASSED    [ 21%]
+tests/test_hud_retro.py::test_fit_picks_largest_that_fits PASSED         [ 23%]
+tests/test_hud_retro.py::test_name_tag_never_overflows_any_length PASSED [ 26%]
+tests/test_hud_retro.py::test_bar_labels_fit PASSED                      [ 28%]
+tests/test_hud_retro.py::test_dialog_text_fits_or_hides PASSED           [ 31%]
+tests/test_hud_retro.py::test_panels_inside_safe_zone_and_off_face PASSED [ 34%]
+tests/test_hud_retro.py::test_temper_flashes_at_max PASSED               [ 36%]
+tests/test_hud_retro.py::test_side_badges_stay_in_safe_zone_and_off_face PASSED [ 39%]
+tests/test_hud_retro.py::test_hook_fits_above_hud_or_hides PASSED        [ 42%]
+tests/test_layout.py::test_caption_chunks_short PASSED                   [ 44%]
+tests/test_layout.py::test_caption_box_inside_safe_zone PASSED           [ 47%]
+tests/test_layout.py::test_hook_box_inside_safe_zone PASSED              [ 50%]
+tests/test_layout.py::test_hud_and_nfa_inside_safe_zone PASSED           [ 52%]
+tests/test_layout.py::test_nothing_overlaps_captions PASSED              [ 55%]
+tests/test_layout.py::test_overlays_never_cover_face PASSED              [ 57%]
+tests/test_layout.py::test_mouth_above_caption_band PASSED               [ 60%]
+tests/test_layout.py::test_chunks_break_at_sentence_end PASSED           [ 63%]
+tests/test_script_check.py::test_good_script_passes PASSED               [ 65%]
+tests/test_script_check.py::test_word_count_bounds PASSED                [ 68%]
+tests/test_script_check.py::test_nfa_required PASSED                     [ 71%]
+tests/test_script_check.py::test_banned_claims PASSED                    [ 73%]
+tests/test_script_check.py::test_warning_context_can_name_red_flags PASSED [ 76%]
+tests/test_script_check.py::test_resource_cta_needs_real_resource PASSED [ 78%]
+tests/test_script_check.py::test_bad_emotion_and_missing_sources PASSED  [ 81%]
+tests/test_script_check.py::test_keywords_must_appear_in_line PASSED     [ 84%]
+tests/test_visemes.py::test_bilabials_close_lips PASSED                  [ 86%]
+tests/test_visemes.py::test_vowel_groups PASSED                          [ 89%]
+tests/test_visemes.py::test_word_without_vowel_letters_still_moves PASSED [ 92%]
+tests/test_visemes.py::test_silence_is_rest PASSED                       [ 94%]
+tests/test_visemes.py::test_min_hold_no_single_frame_flicker PASSED      [ 97%]
+tests/test_visemes.py::test_short_gap_does_not_snap_closed PASSED        [100%]
+
+============================== 38 passed in 6.91s ==============================

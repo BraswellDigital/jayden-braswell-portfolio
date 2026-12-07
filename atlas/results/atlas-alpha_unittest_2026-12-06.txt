@@ -1,0 +1,1743 @@
+# unittest run, 2026-12-06, Python 3.10, Linux VM
+# command: PYTHONPATH=../atlas-core python -m unittest discover -s tests -v
+test_no_production_module_calls_the_arena_unwrapped (test_arena_accounting.TestOnlyTheHeartbeatPathRunsTheArena) ... ok
+test_the_check_catches_a_call_through_an_aliased_import (test_arena_accounting.TestOnlyTheHeartbeatPathRunsTheArena) ... ok
+test_the_check_catches_an_unwrapped_call (test_arena_accounting.TestOnlyTheHeartbeatPathRunsTheArena) ... ok
+test_the_cli_does_go_through_the_wrapper (test_arena_accounting.TestOnlyTheHeartbeatPathRunsTheArena) ... ok
+test_tools_and_subpackages_are_scanned_too (test_arena_accounting.TestOnlyTheHeartbeatPathRunsTheArena) ... ok
+test_a_lock_file_that_cannot_be_opened_fails_closed (test_arena_accounting.TestOverlapLock) ... arena-run caf66da7cc744b88bf669b9abe798bf4: lock unavailable: [Errno 2] No such file or directory: '/nonexistent-dir-for-test/arena-run.lock'
+ok
+test_a_lock_held_by_another_process_gives_a_recorded_skip (test_arena_accounting.TestOverlapLock) ... arena-run a93fc448a80d4c35b27ca2abceda6146: skipped, another run holds the lock
+ok
+test_a_skip_does_not_run_the_missed_run_check (test_arena_accounting.TestOverlapLock) ... arena-run 94dbbee3e668434991eda0e83a2df941: skipped, another run holds the lock
+ok
+test_a_skipped_row_does_not_count_as_liveness (test_arena_accounting.TestOverlapLock) ... arena-run afab10f2a073463784375bb4d1d5d440: skipped, another run holds the lock
+ok
+test_overlapping_invocations_give_one_pass_and_one_recorded_skip (test_arena_accounting.TestOverlapLock) ... arena-run f01ed96a1f1c48d6ada0e5af0a92867f: skipped, another run holds the lock
+ok
+test_the_lock_is_released_after_a_crashed_pass (test_arena_accounting.TestOverlapLock) ... arena-run failed
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_health.py", line 501, in _run_locked_pass
+    result = run()
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_accounting.py", line 268, in boom
+    raise RuntimeError("crash mid-pass")
+RuntimeError: crash mid-pass
+ok
+test_the_lock_is_released_after_a_pass (test_arena_accounting.TestOverlapLock) ... ok
+test_the_lock_is_released_explicitly_not_by_garbage_collection (test_arena_accounting.TestOverlapLock) ... arena-run failed
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_health.py", line 501, in _run_locked_pass
+    result = run()
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_accounting.py", line 287, in boom
+    raise RuntimeError("crash mid-pass")
+RuntimeError: crash mid-pass
+ok
+test_the_lock_lives_next_to_the_database (test_arena_accounting.TestOverlapLock) ... ok
+test_a_failed_pass_still_records_its_run_id (test_arena_accounting.TestRunId) ... arena-run failed
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_health.py", line 501, in _run_locked_pass
+    result = run()
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_accounting.py", line 169, in boom
+    raise RuntimeError("data source down")
+RuntimeError: data source down
+ok
+test_every_invocation_gets_a_distinct_run_id_in_its_heartbeat (test_arena_accounting.TestRunId) ... ok
+test_arena_runs_is_append_only (test_arena_health.TestArenaRunsTable) ... ok
+test_record_run_inserts_a_row (test_arena_health.TestArenaRunsTable) ... ok
+test_close_outside_range_fails (test_arena_health.TestBarSanity) ... ok
+test_empty_history_fails (test_arena_health.TestBarSanity) ... ok
+test_good_bar_passes (test_arena_health.TestBarSanity) ... ok
+test_high_below_low_fails (test_arena_health.TestBarSanity) ... ok
+test_insane_bar_is_never_marked (test_arena_health.TestBarSanity) ... arena-run: skipped AAPL, bar failed sanity (inconsistent_ohlc)
+ok
+test_non_positive_price_fails (test_arena_health.TestBarSanity) ... ok
+test_stale_bar_fails (test_arena_health.TestBarSanity) ... ok
+test_unparseable_timestamp_fails_closed (test_arena_health.TestBarSanity) ... ok
+test_max_scheduled_gap_is_inside_the_staleness_window (test_arena_health.TestCadenceVsStaleness) ... ok
+test_position_marked_friday_survives_monday_run (test_arena_health.TestCadenceVsStaleness) ... ok
+test_failed_runs_do_not_count_as_liveness (test_arena_health.TestMissedRun) ... ok
+test_first_ever_run_is_not_a_missed_run (test_arena_health.TestMissedRun) ... ok
+test_friday_to_monday_is_not_missed (test_arena_health.TestMissedRun) ... ok
+test_friday_to_tuesday_after_monday_holiday_is_not_missed (test_arena_health.TestMissedRun) ... ok
+test_gap_longer_than_max_is_missed (test_arena_health.TestMissedRun) ... ok
+test_only_the_newest_ok_row_is_read (test_arena_health.TestMissedRun) ... ok
+test_unreadable_newest_ok_row_raises (test_arena_health.TestMissedRun) ... ok
+test_completed_bars_after_excludes_today_until_settled (test_arena_health.TestNoBarIsProcessedTwice) ... ok
+test_market_holiday_does_not_reprocess_entry_bar (test_arena_health.TestNoBarIsProcessedTwice) ... ok
+test_missed_monday_run_on_tuesday_morning_skips_no_bar (test_arena_health.TestNoBarIsProcessedTwice) ... ok
+test_partial_bar_is_not_processed_before_the_close (test_arena_health.TestNoBarIsProcessedTwice) ... ok
+test_same_day_rerun_processes_each_bar_once (test_arena_health.TestNoBarIsProcessedTwice) ... ok
+test_fetch_error_is_a_failed_mark_not_an_unchecked_one (test_arena_health.TestReplayFailsClosed) ... arena-run: mark failed for AAPL (fetch: timeout)
+ok
+test_nan_in_a_replayed_bar_stops_processing (test_arena_health.TestReplayFailsClosed) ... arena-run: stopped at bad bar 2026-10-20 for AAPL (non_positive_price)
+ok
+test_crash_records_failed_row_and_reports_error (test_arena_health.TestRunWithHeartbeat) ... arena-run failed
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_health.py", line 501, in _run_locked_pass
+    result = run()
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_health.py", line 365, in boom
+    raise RuntimeError("data source down")
+RuntimeError: data source down
+ok
+test_heartbeat_recovers_one_run_after_a_bad_ok_row (test_arena_health.TestRunWithHeartbeat) ... ok
+test_heartbeat_write_failure_is_reported_not_raised (test_arena_health.TestRunWithHeartbeat) ... ok
+test_missed_run_check_failure_keeps_row_ok_but_reports_failed (test_arena_health.TestRunWithHeartbeat) ... ok
+test_missed_run_flag_is_recorded (test_arena_health.TestRunWithHeartbeat) ... arena-run: missed run detected before this pass
+ok
+test_run_with_failed_check_still_counts_as_liveness (test_arena_health.TestRunWithHeartbeat) ... ok
+test_success_records_ok_row (test_arena_health.TestRunWithHeartbeat) ... ok
+test_missed_day_stop_is_caught_by_replay (test_arena_health.TestUnseenBarReplay) ... ok
+test_observation_date_uses_new_york_time (test_arena_health.TestUnseenBarReplay) ... ok
+test_unseen_bars_are_those_after_the_last_observation_date (test_arena_health.TestUnseenBarReplay) ... ok
+test_none_is_registered_and_no_prediction_is_written (test_arena_ledger.TestBackfill) ... ok
+test_open_and_closed_trades_get_pre_wiring_once (test_arena_ledger.TestBackfill) ... ok
+test_registration_missing_only_above_the_highest_pre_wiring_id (test_arena_ledger.TestBackfill) ... ok
+test_registration_missing_skips_voided_trades (test_arena_ledger.TestBackfill) ... ok
+test_voided_and_scan_trades_are_skipped (test_arena_ledger.TestBackfill) ... ok
+test_a_bar_reaching_both_is_a_stop (test_arena_ledger.TestEventOnBar) ... ok
+test_a_target_after_the_deadline_does_not_change_it (test_arena_ledger.TestEventOnBar) ... ok
+test_agrees_with_process_bar_today (test_arena_ledger.TestEventOnBar) ... ok
+test_deadline_at_k_40 (test_arena_ledger.TestEventOnBar) ... ok
+test_deadline_still_taken_at_k_41 (test_arena_ledger.TestEventOnBar) ... ok
+test_exact_touches_count (test_arena_ledger.TestEventOnBar) ... ok
+test_nothing_before_the_deadline (test_arena_ledger.TestEventOnBar) ... ok
+test_stop (test_arena_ledger.TestEventOnBar) ... ok
+test_target (test_arena_ledger.TestEventOnBar) ... ok
+test_the_deadline_bar_itself_can_still_win_or_stop (test_arena_ledger.TestEventOnBar) ... ok
+test_a_failing_ledger_never_changes_the_run (test_arena_ledger.TestHeartbeat) ... arena-run ledger: backfill: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 406, in backfill_and_sweep
+    _insert_link(conn, trade_id=r["id"],
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1082, in boom
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+arena-run ledger: register trade #2: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1082, in boom
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+arena-run ledger: register fallback trade #2: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1082, in boom
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 457, in register_open
+    self._write_unregistered(trade_id, "ledger_error", None,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 359, in _write_unregistered
+    _insert_link(conn, trade_id=trade_id, prediction_id=None,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1082, in boom
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+arena-run ledger: register trade #3: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1082, in boom
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+arena-run ledger: register fallback trade #3: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1082, in boom
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 457, in register_open
+    self._write_unregistered(trade_id, "ledger_error", None,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 359, in _write_unregistered
+    _insert_link(conn, trade_id=trade_id, prediction_id=None,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1082, in boom
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+ok
+test_a_quiet_run_has_the_same_shape (test_arena_ledger.TestHeartbeat) ... ok
+test_resolution_counts_and_open_past_deadline (test_arena_ledger.TestHeartbeat) ... ok
+test_the_ledger_section_is_stored_in_result_json (test_arena_ledger.TestHeartbeat) ... ok
+test_the_orphan_of_a_failed_registration_is_swept_next_run (test_arena_ledger.TestHeartbeat) ... arena-run ledger: register trade #2: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1118, in fail_after_backfill
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+arena-run ledger: register fallback trade #2: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1118, in fail_after_backfill
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 457, in register_open
+    self._write_unregistered(trade_id, "ledger_error", None,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 359, in _write_unregistered
+    _insert_link(conn, trade_id=trade_id, prediction_id=None,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1118, in fail_after_backfill
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+arena-run ledger: register trade #3: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1118, in fail_after_backfill
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+arena-run ledger: register fallback trade #3: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1118, in fail_after_backfill
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 457, in register_open
+    self._write_unregistered(trade_id, "ledger_error", None,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 359, in _write_unregistered
+    _insert_link(conn, trade_id=trade_id, prediction_id=None,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1118, in fail_after_backfill
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+ok
+test_an_integrity_error_with_no_resolution_is_an_error (test_arena_ledger.TestIntegrityErrorIsConfirmed) ... arena-run ledger: resolve trade #1: RuntimeError: resolve refused (FOREIGN KEY constraint failed) and no resolution exists for prediction #1
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.IntegrityError: FOREIGN KEY constraint failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 681, in _write_resolution
+    raise RuntimeError(
+RuntimeError: resolve refused (FOREIGN KEY constraint failed) and no resolution exists for prediction #1
+ok
+test_an_entry_bar_a_session_behind_is_refused_as_late (test_arena_ledger.TestLateOpen) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-03, cutoff 2026-06-04 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-03, cutoff 2026-06-04 09:30 ET passed
+ok
+test_an_entry_bar_sessions_old_is_not_opened_at_all (test_arena_ledger.TestLateOpen) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (stuck_feed (newest bar 2026-06-01 is 3 weekdays behind 2026-06-04))
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (stuck_feed (newest bar 2026-06-01 is 3 weekdays behind 2026-06-04))
+ok
+test_an_open_after_the_cutoff_is_refused_not_registered_late (test_arena_ledger.TestLateOpen) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+ok
+test_exactly_at_the_cutoff_is_refused (test_arena_ledger.TestLateOpen) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+ok
+test_the_guard_ignores_run_arenas_injectable_now (test_arena_ledger.TestLateOpen) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+ok
+test_a_friday_entry_bar_waits_for_monday (test_arena_ledger.TestLateOpenCutoff) ... ok
+test_new_york_time_across_daylight_saving (test_arena_ledger.TestLateOpenCutoff) ... ok
+test_next_weekday_at_0930_new_york (test_arena_ledger.TestLateOpenCutoff) ... ok
+test_a_void_error_never_stops_the_stale_void (test_arena_ledger.TestLedgerErrorsInMarking) ... arena-run ledger: void (stale_unmonitored) trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 578, in void_if_active
+    self._void(link["prediction_id"], trade_id, reason)
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1000, in boom
+    raise sqlite3.OperationalError("database is locked")
+sqlite3.OperationalError: database is locked
+ok
+test_an_evaluation_error_never_stops_marking (test_arena_ledger.TestLedgerErrorsInMarking) ... arena-run ledger: resolve trade #1: RuntimeError: evaluation bug
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 647, in before_bar
+    outcome = ledger_event_on_bar(p.stop, p.target, p.deadline,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 982, in boom
+    raise RuntimeError("evaluation bug")
+RuntimeError: evaluation bug
+ok
+test_a_failure_after_the_prediction_insert_leaves_neither (test_arena_ledger.TestOneTransaction) ... arena-run ledger: register trade #1: OperationalError: disk I/O error
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 451, in register_open
+    self._register(trade_id, rule, strategy_name, entry_bar_day,
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 505, in _register
+    _insert_link(conn, trade_id=trade_id, prediction_id=prediction_id,
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 478, in fail_registered
+    raise sqlite3.OperationalError("disk I/O error")
+sqlite3.OperationalError: disk I/O error
+ok
+test_registration_completes_under_a_timeout (test_arena_ledger.TestOneTransaction) ... ok
+test_a_bad_bar_in_the_replay_leaves_it_pending (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_a_corporate_action_in_the_replay_voids (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_a_deadline_after_a_revised_closing_bar_is_never_replayed (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, deadline on 2026-07-14 is past last_bar_date 2026-07-13 and can't be confirmed as the closing bar
+ok
+test_a_deadline_orphan_is_replayed_to_its_deadline_bar (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_a_deadline_past_last_bar_date_is_never_replayed (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, deadline on 2026-07-15 is past last_bar_date 2026-07-14 and can't be confirmed as the closing bar
+ok
+test_a_double_fault_is_replayed_up_to_the_exit (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_a_double_fault_on_the_first_bar_reads_the_entry_bar (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_a_failed_fetch_leaves_it_pending_then_a_later_run_resolves (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, history fetch failed: no fixture for AAPL
+ok
+test_a_gap_on_the_closing_bar_never_credits_a_later_bar (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, stop on 2026-06-07 is past last_bar_date 2026-06-06 and can't be confirmed as the closing bar
+ok
+test_a_gap_on_the_closing_bar_with_an_agreeing_later_bar (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, won on 2026-06-07 is past last_bar_date 2026-06-06 and can't be confirmed as the closing bar
+ok
+test_a_later_bar_cant_overwrite_the_closing_event (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_a_mismatch_on_last_bar_date_itself_is_refused (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan trade #1: ValueError: replayed stop on 2026-06-06 disagrees with the trade's exit_reason 'target'
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 732, in sweep_orphans
+    outcome = self._settle_orphan(r, market, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 798, in _settle_orphan
+    raise ValueError(
+ValueError: replayed stop on 2026-06-06 disagrees with the trade's exit_reason 'target'
+ok
+test_a_replayed_outcome_must_match_how_the_trade_closed (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan trade #1: ValueError: replayed stop on 2026-06-07 disagrees with the trade's exit_reason 'target'
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 732, in sweep_orphans
+    outcome = self._settle_orphan(r, market, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 798, in _settle_orphan
+    raise ValueError(
+ValueError: replayed stop on 2026-06-07 disagrees with the trade's exit_reason 'target'
+ok
+test_a_stop_orphan_is_replayed_to_its_bar (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_a_target_orphan_is_replayed_to_its_bar (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_a_voided_trade_orphan_gets_its_void (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: void (stale_unmonitored) trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 578, in void_if_active
+    self._void(link["prediction_id"], trade_id, reason)
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1253, in fail_first
+    raise sqlite3.OperationalError("database is locked")
+sqlite3.OperationalError: database is locked
+ok
+test_an_unavailable_entry_bar_leaves_it_pending_not_voided (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+ok
+test_an_unknown_quarantine_tag_writes_no_void (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: orphan trade #1: ValueError: voided trade carries no known void reason ('mystery')
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 732, in sweep_orphans
+    outcome = self._settle_orphan(r, market, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 744, in _settle_orphan
+    raise ValueError(f"voided trade carries no known void reason "
+ValueError: voided trade carries no known void reason ('mystery')
+ok
+test_no_event_in_the_replayed_bars_stays_pending (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, no event in its bars up to 2026-06-06
+ok
+test_the_replay_never_goes_past_the_bars_complete_at_exit (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, no event in its bars up to 2026-06-06
+ok
+test_the_replay_reads_at_most_one_bar_past_last_bar_date (test_arena_ledger.TestOrphanSweep) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, no event in its bars up to 2026-06-06
+ok
+test_run_arena_replays_without_touching_data_health (test_arena_ledger.TestOrphanSweepInTheRun) ... arena-run ledger: resolve trade #1: OperationalError: database is locked
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 652, in before_bar
+    self._write_resolution(p, outcome, day, k, now)
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_ledger.py", line 674, in _write_resolution
+    self.ledger.resolve(p.prediction_id, outcome == "won",
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_ledger.py", line 1171, in resolve
+    raise fake.exc
+sqlite3.OperationalError: database is locked
+arena-run ledger: orphan prediction #1 (trade #1) left pending, history fetch failed: no fixture for TSLA
+ok
+test_a_healed_rule_gets_a_new_class_and_old_rows_stay_put (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_a_same_day_rerun_adds_nothing (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_a_second_open_under_the_same_rule_reuses_the_class (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_an_open_registers_exactly_one_prediction_and_links_row (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_created_at_is_before_the_first_outcome_bars_session (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_every_arena_open_gets_exactly_one_links_row (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_one_timestamp_for_the_guard_and_every_created_at (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_registration_fields (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_the_hash_uses_the_rule_that_set_the_trades_stop (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_the_run_id_is_recorded (test_arena_ledger.TestRegistrationAtOpen) ... ok
+test_a_later_exit_still_reaches_only_one_bar (test_arena_ledger.TestReplayCutoff) ... ok
+test_a_naive_exit_stamp_is_utc (test_arena_ledger.TestReplayCutoff) ... ok
+test_a_next_bar_dated_after_the_exit_is_not_reached (test_arena_ledger.TestReplayCutoff) ... ok
+test_an_evening_exit_reaches_the_next_bar (test_arena_ledger.TestReplayCutoff) ... ok
+test_an_exit_before_the_session_settled_keeps_last_bar_date (test_arena_ledger.TestReplayCutoff) ... ok
+test_no_exit_stamp_keeps_last_bar_date (test_arena_ledger.TestReplayCutoff) ... ok
+test_a_bad_bar_is_never_evaluated (test_arena_ledger.TestResolution) ... arena-run: skipped AAPL, bar failed sanity (non_positive_price)
+ok
+test_a_catch_up_rerun_adds_nothing (test_arena_ledger.TestResolution) ... ok
+test_a_crash_between_resolution_and_process_bar_then_a_rerun (test_arena_ledger.TestResolution) ... ok
+test_a_missed_deadline_is_still_taken_at_k_41 (test_arena_ledger.TestResolution) ... ok
+test_catch_up_takes_bars_in_order (test_arena_ledger.TestResolution) ... ok
+test_deadline_resolves_lost_and_the_position_stays_open (test_arena_ledger.TestResolution) ... ok
+test_k_counts_bars_in_the_history_not_calendar_days (test_arena_ledger.TestResolution) ... ok
+test_resolution_is_written_before_process_bar (test_arena_ledger.TestResolution) ... ok
+test_stop_resolves_lost (test_arena_ledger.TestResolution) ... ok
+test_target_resolves_won_on_the_bar_it_happened (test_arena_ledger.TestResolution) ... ok
+test_unregistered_trades_are_never_resolved_or_voided (test_arena_ledger.TestResolution) ... ok
+test_40_and_40_0_hash_the_same (test_arena_ledger.TestRuleHash) ... ok
+test_a_different_exit_is_a_different_class (test_arena_ledger.TestRuleHash) ... ok
+test_key_order_does_not_matter (test_arena_ledger.TestRuleHash) ... ok
+test_source_class_shape (test_arena_ledger.TestRuleHash) ... ok
+test_a_short_rule_is_not_registered (test_arena_ledger.TestUnregisteredAtOpen) ... ok
+test_an_invalid_plan_is_recorded_unregistered (test_arena_ledger.TestUnregisteredAtOpen) ... ok
+test_registering_twice_is_a_no_op (test_arena_ledger.TestUnregisteredAtOpen) ... ok
+test_a_dividend_sized_adjustment_does_not_void (test_arena_ledger.TestVoids) ... ok
+test_a_split_voids_rather_than_recording_a_stop (test_arena_ledger.TestVoids) ... ok
+test_a_void_is_written_once (test_arena_ledger.TestVoids) ... ok
+test_a_void_survives_the_history_healing (test_arena_ledger.TestVoids) ... ok
+test_a_voided_prediction_is_never_resolved_later (test_arena_ledger.TestVoids) ... ok
+test_an_entry_bar_missing_from_the_history_voids (test_arena_ledger.TestVoids) ... ok
+test_any_void_after_resolution_changes_nothing (test_arena_ledger.TestVoids) ... ok
+test_quarantine_before_resolution (test_arena_ledger.TestVoids) ... arena-run: quarantined AAPL #1, invalid plan (stop_price)
+ok
+test_stale_void_before_resolution (test_arena_ledger.TestVoids) ... ok
+test_graduated_weight_is_zero_for_every_arena_class (test_arena_ledger.TestZeroWeight) ... ok
+test_append_only (test_arena_ledger_storage.TestLinks) ... ok
+test_one_row_per_trade (test_arena_ledger_storage.TestLinks) ... ok
+test_one_trade_per_prediction (test_arena_ledger_storage.TestLinks) ... ok
+test_registered_and_unregistered_rows (test_arena_ledger_storage.TestLinks) ... ok
+test_state_and_prediction_must_agree (test_arena_ledger_storage.TestLinks) ... ok
+test_both_tables_and_their_triggers_exist (test_arena_ledger_storage.TestTables) ... ok
+test_schema_is_idempotent_on_reopen (test_arena_ledger_storage.TestTables) ... ok
+test_append_only (test_arena_ledger_storage.TestVoids) ... ok
+test_one_void_per_prediction (test_arena_ledger_storage.TestVoids) ... ok
+test_a_valid_position_in_the_same_run_is_still_marked (test_arena_quarantine.TestDetectionAndQuarantine) ... arena-run: quarantined SPY #2, invalid plan (entry_price, stop_price, targets)
+ok
+test_corrupt_rows_are_quarantined_not_marked (test_arena_quarantine.TestDetectionAndQuarantine) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+arena-run: quarantined AMZN #2, invalid plan (entry_price, stop_price, targets)
+arena-run: quarantined GOOGL #3, invalid plan (entry_price, stop_price, targets)
+arena-run: quarantined META #4, invalid plan (entry_price, stop_price, targets)
+ok
+test_each_kind_of_bad_plan_is_caught (test_arena_quarantine.TestDetectionAndQuarantine) ... arena-run: quarantined SPY #1, invalid plan (entry_price)
+arena-run: quarantined SPY #1, invalid plan (entry_price)
+arena-run: quarantined SPY #1, invalid plan (stop_price)
+arena-run: quarantined SPY #1, invalid plan (stop_price)
+arena-run: quarantined SPY #1, invalid plan (targets)
+arena-run: quarantined SPY #1, invalid plan (targets)
+arena-run: quarantined SPY #1, invalid plan (targets)
+ok
+test_one_event_per_row_with_reason_detail_and_time (test_arena_quarantine.TestDetectionAndQuarantine) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_original_fields_are_preserved_exactly (test_arena_quarantine.TestDetectionAndQuarantine) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_quarantine_comes_before_the_staleness_void (test_arena_quarantine.TestDetectionAndQuarantine) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_scan_positions_are_untouched (test_arena_quarantine.TestDetectionAndQuarantine) ... ok
+test_stored_shape_of_the_corrupt_rows_is_reproduced (test_arena_quarantine.TestDetectionAndQuarantine) ... ok
+test_does_not_block_a_new_position_for_that_symbol (test_arena_quarantine.TestExcludedEverywhere) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_not_an_open_position (test_arena_quarantine.TestExcludedEverywhere) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_not_in_closed_trades_equity_or_paper_stats (test_arena_quarantine.TestExcludedEverywhere) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_not_on_the_dashboards_open_list (test_arena_quarantine.TestExcludedEverywhere) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_a_duplicate_event_is_impossible (test_arena_quarantine.TestIdempotentAndAppendOnly) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_an_interrupted_quarantine_completes_without_a_duplicate (test_arena_quarantine.TestIdempotentAndAppendOnly) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_events_cannot_be_updated_or_deleted (test_arena_quarantine.TestIdempotentAndAppendOnly) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_rerunning_adds_no_second_event_and_changes_nothing (test_arena_quarantine.TestIdempotentAndAppendOnly) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_the_37_crash_becomes_an_ok_run_with_the_run_id_recorded (test_arena_quarantine.TestThroughTheHeartbeat) ... arena-run: quarantined SPY #2, invalid plan (entry_price, stop_price, targets)
+arena-run: quarantined AMZN #3, invalid plan (entry_price, stop_price, targets)
+arena-run: quarantined GOOGL #4, invalid plan (entry_price, stop_price, targets)
+arena-run: quarantined META #5, invalid plan (entry_price, stop_price, targets)
+ok
+test_a_valid_settled_bar_opens_as_before (test_arena_run.TestOpenFailsClosed) ... ok
+test_future_dated_bar (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (future_bar)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (future_bar)
+ok
+test_inconsistent_ohlc (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (inconsistent_ohlc)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (inconsistent_ohlc)
+ok
+test_mismatched_symbol (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (symbol_mismatch)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (symbol_mismatch)
+ok
+test_nan_close (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (non_positive_price)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (non_positive_price)
+ok
+test_negative_price (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (non_positive_price)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (non_positive_price)
+ok
+test_partial_session (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (partial_session)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (partial_session)
+ok
+test_stale_latest_bar (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (stale_bar)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (stale_bar)
+ok
+test_unparseable_timestamp (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (unparseable_bar_timestamp)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (unparseable_bar_timestamp)
+ok
+test_yesterdays_bar_before_todays_settle_is_a_late_entry (test_arena_run.TestOpenFailsClosed) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-10-26, cutoff 2026-10-27 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-10-26, cutoff 2026-10-27 09:30 ET passed
+ok
+test_zero_price (test_arena_run.TestOpenFailsClosed) ... arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (non_positive_price)
+arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (non_positive_price)
+ok
+test_duplicate_skipped_for_same_hypothesis_already_open (test_arena_run.TestRunArena) ... ok
+test_fetches_each_symbol_exactly_once_per_run (test_arena_run.TestRunArena) ... ok
+test_fresh_signal_opens_a_trade_with_hypothesis_id (test_arena_run.TestRunArena) ... ok
+test_no_signal_no_trade (test_arena_run.TestRunArena) ... ok
+test_one_symbol_fetch_failure_does_not_abort_others (test_arena_run.TestRunArena) ... arena-run: history fetch failed for MSFT: no fixture for MSFT
+ok
+test_seeding_stays_idempotent_across_repeated_runs (test_arena_run.TestRunArena) ... ok
+test_stale_signal_is_logged_not_acted_on (test_arena_run.TestRunArena) ... ok
+test_two_hypotheses_open_independently_same_symbol (test_arena_run.TestRunArena) ... ok
+test_all_failing_is_degraded_never_ok (test_arena_run_health.TestClassifyData) ... ok
+test_none_failing_is_ok (test_arena_run_health.TestClassifyData) ... ok
+test_nothing_required_is_ok (test_arena_run_health.TestClassifyData) ... ok
+test_some_failing_is_partial (test_arena_run_health.TestClassifyData) ... ok
+test_a_mark_that_fails_sanity_is_a_data_failure (test_arena_run_health.TestDataSection) ... arena-run: skipped TSLA, bar failed sanity (no_bars)
+ok
+test_every_required_fetch_is_recorded (test_arena_run_health.TestDataSection) ... ok
+test_no_network_everywhere_is_degraded (test_arena_run_health.TestDataSection) ... arena-run: mark failed for TSLA (fetch: nodename nor servname provided)
+arena-run: history fetch failed for AAPL: nodename nor servname provided
+arena-run: history fetch failed for MSFT: nodename nor servname provided
+ok
+test_quarantined_and_stale_rows_need_no_fetch (test_arena_run_health.TestDataSection) ... arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_some_failing_is_partial_with_counts_and_reasons (test_arena_run_health.TestDataSection) ... ok
+test_a_real_history_is_still_cached (test_arena_run_health.TestEmptyHistoryIsNeverCached) ... ok
+test_an_already_cached_empty_entry_is_a_miss (test_arena_run_health.TestEmptyHistoryIsNeverCached) ... ok
+test_an_empty_fetch_is_not_cached (test_arena_run_health.TestEmptyHistoryIsNeverCached) ... ok
+test_a_clean_run_with_nothing_to_trade_is_distinguishable (test_arena_run_health.TestEvaluationSection) ... arena-run: mark failed for TSLA (fetch: nodename nor servname provided)
+arena-run: history fetch failed for AAPL: nodename nor servname provided
+arena-run: history fetch failed for MSFT: nodename nor servname provided
+ok
+test_counts_positions_and_new_entries (test_arena_run_health.TestEvaluationSection) ... arena-run: quarantined SPY #2, invalid plan (entry_price, stop_price, targets)
+ok
+test_a_crashed_pass_has_unknown_data (test_arena_run_health.TestHeartbeatSections) ... arena-run failed
+Traceback (most recent call last):
+  File "/tmp/repo/atlas/atlas-alpha/atlas_alpha/arena_health.py", line 501, in _run_locked_pass
+    result = run()
+  File "/tmp/repo/atlas/atlas-alpha/tests/test_arena_run_health.py", line 218, in boom
+    raise RuntimeError("crash before any summary")
+RuntimeError: crash before any summary
+ok
+test_a_skipped_run_ran_no_data (test_arena_run_health.TestHeartbeatSections) ... arena-run 01f7e7992fa045caaa1262fb3f541c82: skipped, another run holds the lock
+ok
+test_all_three_sections_are_in_the_heartbeat (test_arena_run_health.TestHeartbeatSections) ... ok
+test_data_status_column_exists_and_old_rows_read_as_null (test_arena_run_health.TestHeartbeatSections) ... ok
+test_missing_config_file_uses_default (test_config.TestSettingsLoadValidation) ... ok
+test_negative_crypto_allocation_pct_clamped_to_zero (test_config.TestSettingsLoadValidation) ... ok
+test_negative_max_volatility_pct_clamped_to_zero (test_config.TestSettingsLoadValidation) ... ok
+test_valid_positive_crypto_allocation_pct_untouched (test_config.TestSettingsLoadValidation) ... ok
+test_valid_positive_max_volatility_pct_untouched (test_config.TestSettingsLoadValidation) ... ok
+test_defaults_to_home_atlas_core_db (test_core_publish.TestCoreDbPath) ... ok
+test_env_var_overrides_default (test_core_publish.TestCoreDbPath) ... ok
+test_extracts_title_framing_and_section_one_verbatim (test_core_publish.TestExcerptExtraction) ... ok
+test_missing_section_markers_raises_rather_than_guessing (test_core_publish.TestExcerptExtraction) ... ok
+test_no_new_text_is_synthesized (test_core_publish.TestExcerptExtraction) ... ok
+test_malformed_markdown_never_reaches_core (test_core_publish.TestPublishReport) ... ok
+test_publish_writes_a_real_verifiable_event (test_core_publish.TestPublishReport) ... ok
+test_anime_min_js_exists_locally_and_is_not_a_cdn_stub (test_dashboard.TestAnimeJsVendored) ... ok
+test_clean_row_shows_no_error_or_failed_marker (test_dashboard.TestArenaInvocationBanner) ... ok
+test_failed_run_error_is_escaped_in_banner (test_dashboard.TestArenaInvocationBanner) ... ok
+test_failed_run_shows_failed_marker (test_dashboard.TestArenaInvocationBanner) ... ok
+test_invoked_shows_run_count_and_recency (test_dashboard.TestArenaInvocationBanner) ... ok
+test_legacy_footnote_absent_when_zero (test_dashboard.TestArenaInvocationBanner) ... ok
+test_legacy_voided_footnote_shown_once_globally (test_dashboard.TestArenaInvocationBanner) ... ok
+test_missed_run_shows_missed_marker (test_dashboard.TestArenaInvocationBanner) ... ok
+test_never_invoked_renders_distinctly (test_dashboard.TestArenaInvocationBanner) ... ok
+test_non_text_error_renders_instead_of_crashing (test_dashboard.TestArenaInvocationBanner) ... ok
+test_ok_row_with_error_shows_error_marker (test_dashboard.TestArenaInvocationBanner) ... ok
+test_placeholder_text_in_error_is_not_substituted (test_dashboard.TestArenaInvocationBanner) ... ok
+test_placeholder_text_in_finished_at_is_not_substituted (test_dashboard.TestArenaInvocationBanner) ... ok
+test_real_failed_check_run_renders_error_marker (test_dashboard.TestArenaInvocationBanner) ... ok
+test_timezone_naive_finished_at_is_read_as_utc (test_dashboard.TestArenaInvocationBanner) ... ok
+test_unparseable_finished_at_renders_as_unreadable (test_dashboard.TestArenaInvocationBanner) ... ok
+test_failed_run_reads_as_empty_per_hypothesis (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_invalid_json_result_json_reads_as_empty_per_hypothesis (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_invoked_returns_most_recent_row_and_correct_count (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_legacy_voided_count_only_counts_null_hypothesis_id (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_legacy_voided_rows_never_counted_in_any_strategy (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_never_invoked_returns_none_and_zero_count (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_never_marked_position_uses_entry_at_as_fallback (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_non_dict_result_json_reads_as_empty_per_hypothesis (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_null_result_json_reads_as_empty_per_hypothesis (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_open_position_past_60pct_threshold_flags_staleness_risk (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_open_position_within_window_has_no_staleness_risk (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_per_hypothesis_is_read_from_result_json (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_read_only_no_new_rows_from_calling_twice (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_voided_stale_scoped_to_this_hypothesis_only (test_dashboard.TestArenaProducerDashboardData) ... ok
+test_gain_loss_warn_on_bg_clear_large_text_threshold (test_dashboard.TestContrastRatios) ... ok
+test_ink_1_on_bg_clears_normal_text_threshold (test_dashboard.TestContrastRatios) ... ok
+test_ink_2_on_bg_clears_normal_text_threshold (test_dashboard.TestContrastRatios) ... ok
+test_ink_3_on_bg_clears_normal_text_threshold (test_dashboard.TestContrastRatios) ... ok
+test_never_viewed_reports_zero_and_no_timestamp (test_dashboard.TestDashboardViewTracking) ... ok
+test_record_view_increments_count_and_sets_timestamp (test_dashboard.TestDashboardViewTracking) ... ok
+test_a_clean_run_shows_no_data_marker (test_dashboard.TestDataHealthBanner) ... ok
+test_a_crashed_run_reads_failed_and_data_unknown (test_dashboard.TestDataHealthBanner) ... ok
+test_a_real_degraded_heartbeat_renders_end_to_end (test_dashboard.TestDataHealthBanner) ... arena-run: history fetch failed for AAPL: nodename nor servname provided
+arena-run: history fetch failed for MSFT: nodename nor servname provided
+ok
+test_a_row_from_before_the_column_shows_no_data_marker (test_dashboard.TestDataHealthBanner) ... ok
+test_a_skipped_run_reads_skipped_not_failed (test_dashboard.TestDataHealthBanner) ... ok
+test_all_fetches_failing_reads_data_degraded (test_dashboard.TestDataHealthBanner) ... ok
+test_failure_reasons_are_escaped_in_the_tooltip (test_dashboard.TestDataHealthBanner) ... ok
+test_quarantined_positions_are_shown (test_dashboard.TestDataHealthBanner) ... ok
+test_some_failing_reads_data_partial (test_dashboard.TestDataHealthBanner) ... ok
+test_end_label_js_falls_back_to_dash_when_total_r_is_null (test_dashboard.TestEquityRaceRealData) ... ok
+test_no_synthetic_series_generator_in_rendered_output (test_dashboard.TestEquityRaceRealData) ... ok
+test_race_chart_uses_persisted_league_boundary_not_live_recompute (test_dashboard.TestEquityRaceRealData) ... ok
+test_race_data_json_present_and_valid_with_no_league_run_yet (test_dashboard.TestEquityRaceRealData) ... ok
+test_race_data_reflects_real_equity_points_when_present (test_dashboard.TestEquityRaceRealData) ... ok
+test_race_pane_prepended_before_candlestick_pane_in_row_a (test_dashboard.TestEquityRaceRealData) ... ok
+test_all_five_checks_present_per_row_passed_when_no_failures (test_dashboard.TestGateLadderDashboardData) ... ok
+test_empty_when_no_recommendations (test_dashboard.TestGateLadderDashboardData) ... ok
+test_gate_failures_map_to_failed_checks_by_keyword (test_dashboard.TestGateLadderDashboardData) ... ok
+test_investigation_coverage_positive_with_no_failure_still_passed (test_dashboard.TestGateLadderDashboardData) ... ok
+test_investigation_coverage_zero_renders_not_evaluated_not_passed (test_dashboard.TestGateLadderDashboardData) ... ok
+test_limit_respected_and_most_recent_first (test_dashboard.TestGateLadderDashboardData) ... ok
+test_rows_missing_alpha_json_skipped_not_crashed (test_dashboard.TestGateLadderDashboardData) ... ok
+test_empty_state_when_no_recommendations (test_dashboard.TestGateLadderRendering) ... ok
+test_failed_check_visually_distinct_class (test_dashboard.TestGateLadderRendering) ... ok
+test_five_check_names_all_render (test_dashboard.TestGateLadderRendering) ... ok
+test_zero_coverage_renders_not_evaluated_chip_not_passed (test_dashboard.TestGateLadderRendering) ... ok
+test_league_equity_series_delegates_to_equity_series_for (test_dashboard.TestLeagueDashboardData) ... ok
+test_league_healing_counts_reflects_real_revisions (test_dashboard.TestLeagueDashboardData) ... ok
+test_league_healing_counts_zero_with_no_revisions (test_dashboard.TestLeagueDashboardData) ... ok
+test_league_strategies_does_not_trigger_a_new_evaluation (test_dashboard.TestLeagueDashboardData) ... ok
+test_league_strategies_none_when_never_evaluated (test_dashboard.TestLeagueDashboardData) ... ok
+test_league_strategies_returns_latest_persisted_run (test_dashboard.TestLeagueDashboardData) ... ok
+test_bare_empty_state_when_truly_nothing_has_ever_happened (test_dashboard.TestLeagueTableRendering) ... ok
+test_composite_state_shows_open_voided_and_waiting_together (test_dashboard.TestLeagueTableRendering) ... ok
+test_corrected_verdict_structurally_distinct_from_raw (test_dashboard.TestLeagueTableRendering) ... ok
+test_cost_disclosure_present_on_every_expectancy_figure (test_dashboard.TestLeagueTableRendering) ... ok
+test_forward_test_never_appears_as_a_verdict (test_dashboard.TestLeagueTableRendering) ... ok
+test_gen_n_never_appears (test_dashboard.TestLeagueTableRendering) ... ok
+test_iex_sip_note_adjacent_to_donchian_55 (test_dashboard.TestLeagueTableRendering) ... ok
+test_in_sample_and_holdout_both_present_and_distinguishable (test_dashboard.TestLeagueTableRendering) ... ok
+test_not_yet_evaluated_state_when_no_league_run_persisted (test_dashboard.TestLeagueTableRendering) ... ok
+test_real_positions_visible_without_any_league_evaluation (test_dashboard.TestLeagueTableRendering) ... ok
+test_candles_canvas_access_is_null_guarded (test_dashboard.TestMotionScript) ... ok
+test_noscript_fallback_present_so_js_errors_cannot_blank_page (test_dashboard.TestMotionScript) ... ok
+test_reduced_motion_guard_present (test_dashboard.TestMotionScript) ... ok
+test_reveal_class_elements_exist_for_animation_target (test_dashboard.TestMotionScript) ... ok
+test_session_storage_gate_present (test_dashboard.TestMotionScript) ... ok
+test_html_meaningful_chars_in_model_text_are_escaped (test_dashboard.TestOfficeHoursPanel) ... ok
+test_most_recent_lesson_returned_quiz_answer_hidden_until_revealed (test_dashboard.TestOfficeHoursPanel) ... ok
+test_no_lesson_yet_state (test_dashboard.TestOfficeHoursPanel) ... ok
+test_brier_score_none_shown_as_dash_upstream_not_zero (test_dashboard.TestPredictionLedgerDashboardData) ... ok
+test_empty_when_no_registrations (test_dashboard.TestPredictionLedgerDashboardData) ... ok
+test_summary_row_shape_and_zero_weight_before_graduation (test_dashboard.TestPredictionLedgerDashboardData) ... ok
+test_not_yet_registered_state (test_dashboard.TestPredictionLedgerPanel) ... ok
+test_registration_renders_with_zero_weight_and_dash_brier (test_dashboard.TestPredictionLedgerPanel) ... ok
+test_resolved_brier_renders_real_score_not_dash (test_dashboard.TestPredictionLedgerPanel) ... ok
+test_all_five_legend_spans_are_focusable_and_labeled_as_buttons (test_dashboard.TestRaceLegendKeyboardAccessibility) ... ok
+test_focus_visible_style_present_for_legend_spans (test_dashboard.TestRaceLegendKeyboardAccessibility) ... ok
+test_keydown_handler_exists_and_covers_enter_and_space (test_dashboard.TestRaceLegendKeyboardAccessibility) ... ok
+test_space_key_preventdefault_present_to_avoid_page_scroll (test_dashboard.TestRaceLegendKeyboardAccessibility) ... ok
+test_graduation_rail_zero_for_every_registered_class_today (test_dashboard.TestRailDataDashboardData) ... ok
+test_healing_rail_empty_with_no_revisions (test_dashboard.TestRailDataDashboardData) ... ok
+test_healing_rail_multi_revision_picks_latest_with_earliest_origin (test_dashboard.TestRailDataDashboardData) ... ok
+test_healing_rail_no_cross_hypothesis_contamination_same_param_name (test_dashboard.TestRailDataDashboardData) ... ok
+test_healing_rail_reflects_real_nudge_with_origin_bounds (test_dashboard.TestRailDataDashboardData) ... ok
+test_self_eval_rail_matches_self_eval_weights (test_dashboard.TestRailDataDashboardData) ... ok
+test_three_rail_types_are_visibly_distinct_keys (test_dashboard.TestRailDataDashboardData) ... ok
+test_calling_every_remaining_method_twice_mutates_nothing (test_dashboard.TestRemainingMethodsAreReadOnly) ... ok
+test_dashboard_renders_with_zero_adjustments (test_dashboard.TestSelfEvalTransparency) ... ok
+test_delta_uses_row_insertion_order_not_list_position (test_dashboard.TestSelfEvalTransparency) ... ok
+test_no_changes_yet_returns_empty_list (test_dashboard.TestSelfEvalTransparency) ... ok
+test_reason_evidence_is_verbatim_not_synthesized (test_dashboard.TestSelfEvalTransparency) ... ok
+test_weights_table_shows_defaults_with_no_history (test_dashboard.TestSelfEvalTransparency) ... ok
+test_graduation_rail_renders_at_zero_as_honest_state_not_hidden (test_dashboard.TestThreeRailRendering) ... ok
+test_healing_rail_provenance_shows_real_numbers (test_dashboard.TestThreeRailRendering) ... ok
+test_old_self_eval_table_panels_retired (test_dashboard.TestThreeRailRendering) ... ok
+test_rail_primitive_shared_markup_not_reimplemented_per_type (test_dashboard.TestThreeRailRendering) ... ok
+test_three_rail_types_render_with_distinct_sublabels (test_dashboard.TestThreeRailRendering) ... ok
+test_anime_js_referenced_locally_not_from_cdn (test_dashboard.TestVisualSystemPort) ... ok
+test_dark_tokens_present_not_old_light_palette (test_dashboard.TestVisualSystemPort) ... ok
+test_execution_chip_says_structurally_absent_not_disabled (test_dashboard.TestVisualSystemPort) ... ok
+test_five_strategy_hues_ported_verbatim (test_dashboard.TestVisualSystemPort) ... ok
+test_google_fonts_cdn_not_referenced (test_dashboard.TestVisualSystemPort) ... ok
+test_ink_3_uses_corrected_contrast_value_not_demo_original (test_dashboard.TestVisualSystemPort) ... ok
+test_paper_only_chip_unchanged (test_dashboard.TestVisualSystemPort) ... ok
+test_structural_disclaimer_footer_present (test_dashboard.TestVisualSystemPort) ... ok
+test_no_quarantines_show_nothing (test_dashboard_ledger_panel.TestQuarantinesBeyondTheirRun) ... ok
+test_quarantines_show_after_a_later_clean_run (test_dashboard_ledger_panel.TestQuarantinesBeyondTheirRun) ... ok
+test_the_count_reads_distinct_trades (test_dashboard_ledger_panel.TestQuarantinesBeyondTheirRun) ... ok
+test_the_tooltip_is_escaped (test_dashboard_ledger_panel.TestQuarantinesBeyondTheirRun) ... ok
+test_a_normal_span_is_unchanged (test_dashboard_ledger_panel.TestRailPrimitiveUnchangedForOthers) ... ok
+test_zero_span_without_a_text_is_still_drawn_centred (test_dashboard_ledger_panel.TestRailPrimitiveUnchangedForOthers) ... ok
+test_the_zero_weight_label_is_escaped (test_dashboard_ledger_panel.TestReviewFollowUps) ... ok
+test_a_capped_class_keeps_its_rail_and_names_its_own_cap (test_dashboard_ledger_panel.TestZeroWeightClasses) ... ok
+test_a_zero_weight_class_reads_paper_only_with_no_rail (test_dashboard_ledger_panel.TestZeroWeightClasses) ... ok
+test_mixed_classes_draw_a_rail_only_for_the_capped_one (test_dashboard_ledger_panel.TestZeroWeightClasses) ... ok
+test_the_empty_graduation_rail_no_longer_claims_one_cap (test_dashboard_ledger_panel.TestZeroWeightClasses) ... ok
+test_check_a_catches_a_disguised_adapter_shape (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_check_a_catches_a_reintroduced_place_order_method (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_check_a_is_clean_on_an_ordinary_module (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_check_b_catches_a_broker_sdk_line (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_check_b_is_clean_on_the_real_requirements_shape (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_check_c_catches_a_disallowed_host (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_check_c_catches_an_unverifiable_dynamic_target (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_check_c_resolves_a_request_object_passed_to_urlopen (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_check_c_resolves_an_fstring_built_on_a_module_constant (test_execution_absence.TestChecksActuallyCatchViolations) ... ok
+test_no_broker_sdk_in_real_requirements (test_execution_absence.TestRealPackageIsClean) ... ok
+test_no_execution_shaped_code_in_real_package (test_execution_absence.TestRealPackageIsClean) ... ok
+test_no_unallowed_network_calls_in_real_package (test_execution_absence.TestRealPackageIsClean) ... ok
+test_bare_angle_bracket_sequences_are_escaped (test_injection_fence.TestDelimiterCollisionHandling) ... ok
+test_close_tag_survives_exactly_once_even_with_multiple_forgery_attempts (test_injection_fence.TestDelimiterCollisionHandling) ... ok
+test_forged_closing_tag_in_input_is_escaped (test_injection_fence.TestDelimiterCollisionHandling) ... ok
+test_forged_opening_tag_in_input_is_escaped (test_injection_fence.TestDelimiterCollisionHandling) ... ok
+test_text_with_no_delimiter_collision_is_unaffected (test_injection_fence.TestDelimiterCollisionHandling) ... ok
+test_empty_string_does_not_raise_and_still_wraps (test_injection_fence.TestFenceWrapping) ... ok
+test_framing_instruction_appears_before_the_fence (test_injection_fence.TestFenceWrapping) ... ok
+test_includes_the_source_label (test_injection_fence.TestFenceWrapping) ... ok
+test_no_exception_on_very_long_input (test_injection_fence.TestFenceWrapping) ... ok
+test_no_network_call_or_side_effect (test_injection_fence.TestFenceWrapping) ... ok
+test_reminder_instruction_appears_after_the_fence (test_injection_fence.TestFenceWrapping) ... ok
+test_unicode_and_emoji_pass_through_unmodified (test_injection_fence.TestFenceWrapping) ... ok
+test_wraps_content_between_open_and_close_tags (test_injection_fence.TestFenceWrapping) ... ok
+test_insufficient_history_no_modifier (test_intelligence.TestAnalogues) ... ok
+test_losing_history_negative_modifier (test_intelligence.TestAnalogues) ... ok
+test_self_symbol_excluded (test_intelligence.TestAnalogues) ... ok
+test_similarity_identity_and_disjoint (test_intelligence.TestAnalogues) ... ok
+test_winning_history_positive_bounded_modifier (test_intelligence.TestAnalogues) ... ok
+test_components_sum_to_total (test_intelligence.TestBreakdown) ... ok
+test_personalization_recorded_in_breakdown (test_intelligence.TestBreakdown) ... ok
+test_lifecycle_and_accuracy (test_intelligence.TestCaseStudies) ... ok
+test_overconfident_loss_scores_poorly (test_intelligence.TestCaseStudies) ... ok
+test_recurring_mistakes_and_insights (test_intelligence.TestCaseStudies) ... ok
+test_all_twelve_sections_render (test_intelligence.TestReport) ... ok
+test_bear_case_argues_against_even_good_setup (test_intelligence.TestReport) ... ok
+test_lessons_reference_actual_numbers (test_intelligence.TestReport) ... ok
+test_genuine_zero_volatility_shows_zero_percent_not_unknown (test_intelligence.TestVolatilityDisplay) ... ok
+test_missing_volatility_shows_unknown (test_intelligence.TestVolatilityDisplay) ... ok
+test_register_open_uses_the_reading_it_is_given (test_late_entry_guard.TestOneClockValue) ... ok
+test_the_registration_gets_the_guards_reading (test_late_entry_guard.TestOneClockValue) ... ok
+test_a_weekend_is_not_late (test_late_entry_guard.TestTheCutoff) ... ok
+test_exactly_at_the_cutoff_is_refused (test_late_entry_guard.TestTheCutoff) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+ok
+test_one_second_before_the_cutoff_opens (test_late_entry_guard.TestTheCutoff) ... ok
+test_the_same_evening_opens_and_registers (test_late_entry_guard.TestTheCutoff) ... ok
+test_register_open_past_the_cutoff_records_late_open (test_late_entry_guard.TestTheLedgerBackstopStillWorks) ... ok
+test_after_the_open_with_todays_unfinished_bar_it_is_late_not_bad (test_late_entry_guard.TestTheSleepAndWakeHole) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+ok
+test_after_the_open_without_todays_bar_nothing_opens (test_late_entry_guard.TestTheSleepAndWakeHole) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+ok
+test_before_the_open_it_still_opens_and_registers (test_late_entry_guard.TestTheSleepAndWakeHole) ... ok
+test_the_guard_reads_the_real_clock_not_run_arenas_now (test_late_entry_guard.TestTheSleepAndWakeHole) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+ok
+test_an_event_a_log_line_and_no_trade (test_late_entry_guard.TestWhatABlockLeaves) ... ok
+test_the_count_is_per_strategy_and_in_the_totals (test_late_entry_guard.TestWhatABlockLeaves) ... arena-run: refused late entry Bollinger Fade/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+arena-run: refused late entry VWAP Reversion/AAPL: entry bar 2026-06-04, cutoff 2026-06-05 09:30 ET passed
+ok
+test_all_pass_when_all_p_values_tiny (test_league.TestBenjaminiHochberg) ... ok
+test_correction_can_flip_a_borderline_verdict (test_league.TestBenjaminiHochberg) ... ok
+test_explicit_k_overrides_len_p_values (test_league.TestBenjaminiHochberg) ... ok
+test_none_pass_when_all_p_values_large (test_league.TestBenjaminiHochberg) ... ok
+test_preserves_original_order (test_league.TestBenjaminiHochberg) ... ok
+test_before_and_at_or_after_partition_correctly (test_league.TestClosedTrades) ... ok
+test_excludes_quarantined_trades (test_league.TestClosedTrades) ... ok
+test_league_table_matches_real_paper_trades_exactly (test_league.TestEndToEndSimulatedRun) ... ok
+test_same_points_reclassify_as_the_rolling_boundary_moves (test_league.TestEquitySeriesFor) ... ok
+test_splits_points_by_boundary_at_query_time (test_league.TestEquitySeriesFor) ... ok
+test_handles_none (test_league.TestFormatExpectancy) ... ok
+test_includes_gross_disclosure_inline (test_league.TestFormatExpectancy) ... ok
+test_ambiguous_zone_triggers_a_real_nudge (test_league.TestHealingBridge) ... ok
+test_below_min_trades_does_not_trigger_healing (test_league.TestHealingBridge) ... ok
+test_confident_deploy_zone_does_not_trigger_healing (test_league.TestHealingBridge) ... ok
+test_empty_in_sample_never_attempts_healing (test_league.TestHealingEvidenceFreshness) ... ok
+test_genuinely_new_trades_re_enable_healing (test_league.TestHealingEvidenceFreshness) ... ok
+test_repeated_runs_never_walk_the_parameter_to_its_bound (test_league.TestHealingEvidenceFreshness) ... ok
+test_stale_sample_reports_a_distinct_status (test_league.TestHealingEvidenceFreshness) ... ok
+test_two_runs_on_an_unchanged_sample_nudge_exactly_once (test_league.TestHealingEvidenceFreshness) ... ok
+test_boundary_is_30_days_before_now (test_league.TestHoldoutBoundary) ... ok
+test_healing_path_sees_only_in_sample_exit_reasons (test_league.TestHoldoutCannotReachVerdictOrHealing) ... ok
+test_holdout_wins_never_pull_the_in_sample_verdict_positive (test_league.TestHoldoutCannotReachVerdictOrHealing) ... ok
+test_readback_can_be_rendered_without_re_evaluating (test_league.TestLatestLeagueRun) ... ok
+test_reads_back_the_most_recent_run_without_writing (test_league.TestLatestLeagueRun) ... ok
+test_returns_none_when_no_run_persisted (test_league.TestLatestLeagueRun) ... ok
+test_position_between_five_and_six_days_gets_voided (test_league.TestMarkOrVoidArenaPositions) ... ok
+test_position_exactly_at_staleness_boundary_gets_marked (test_league.TestMarkOrVoidArenaPositions) ... ok
+test_position_just_over_six_days_gets_voided (test_league.TestMarkOrVoidArenaPositions) ... ok
+test_position_past_staleness_window_gets_voided_not_marked (test_league.TestMarkOrVoidArenaPositions) ... ok
+test_position_within_staleness_window_gets_marked (test_league.TestMarkOrVoidArenaPositions) ... ok
+test_scan_opened_position_is_never_touched (test_league.TestMarkOrVoidArenaPositions) ... ok
+test_matches_known_z_threshold (test_league.TestNormalSf) ... ok
+test_symmetric_around_zero (test_league.TestNormalSf) ... ok
+test_zero_z_is_half (test_league.TestNormalSf) ... ok
+test_equity_accumulates_across_trades (test_league.TestRecordEquityPoints) ... ok
+test_first_trade_computes_r_multiple_from_own_stop (test_league.TestRecordEquityPoints) ... ok
+test_is_idempotent_across_calls (test_league.TestRecordEquityPoints) ... ok
+test_blocked_strategy_renders_empty_stats_not_zeroed (test_league.TestRenderLeagueReport) ... ok
+test_degraded_strategy_uses_renamed_surface_label (test_league.TestRenderLeagueReport) ... ok
+test_every_strategy_line_carries_the_disclosure_tag (test_league.TestRenderLeagueReport) ... ok
+test_marks_corrected_verdict_authoritative_and_raw_reference_only (test_league.TestRenderLeagueReport) ... ok
+test_rendering_is_pure_and_writes_nothing (test_league.TestRenderLeagueReport) ... ok
+test_shows_in_sample_and_holdout_separately (test_league.TestRenderLeagueReport) ... ok
+test_family_size_fixed_before_any_corrected_verdict (test_league.TestRunLeagueEvaluation) ... ok
+test_family_size_grows_with_healing_attempts (test_league.TestRunLeagueEvaluation) ... ok
+test_seeds_and_persists_a_run_with_five_verdicts (test_league.TestRunLeagueEvaluation) ... ok
+test_all_six_triggers_exist (test_league.TestSchema) ... ok
+test_all_three_tables_exist (test_league.TestSchema) ... ok
+test_last_marked_at_column_exists_on_paper_trades (test_league.TestSchema) ... ok
+test_all_five_rule_types_present (test_league.TestSeedLeagueStrategies) ... ok
+test_idempotent_second_call_creates_no_duplicates (test_league.TestSeedLeagueStrategies) ... ok
+test_seeds_exactly_five_strategies (test_league.TestSeedLeagueStrategies) ... ok
+test_ambiguous_zone_revises_both (test_league.TestVerdictFor) ... ok
+test_below_min_trades_is_waiting (test_league.TestVerdictFor) ... ok
+test_p_value_above_critical_p_denies_corrected_deploy (test_league.TestVerdictFor) ... ok
+test_strong_negative_z_rejects_both (test_league.TestVerdictFor) ... ok
+test_strong_positive_z_deploys_both (test_league.TestVerdictFor) ... ok
+test_backtest_skips_failing_symbol_instead_of_crashing (test_main_composition.TestBacktestCliSurvivesNetworkFailure) ... 2026-12-07 00:13:01 INFO    atlas_alpha.database: Database ready at /tmp/tmp1cgu7wmp.db
+2026-12-07 00:13:01 WARNING atlas_alpha: history fetch failed for BADSYM: network unreachable
+ok
+test_discover_runs_without_attribute_error (test_main_composition.TestCompositionRoot) ... 2026-12-07 00:13:01 INFO    atlas_alpha.database: Database ready at /tmp/tmp28wm1wd9.db
+2026-12-07 00:13:01 INFO    atlas_alpha: Discovered 0 ideas across 0 unique setups
+ok
+test_social_is_wired_up_in_init (test_main_composition.TestCompositionRoot) ... 2026-12-07 00:13:01 INFO    atlas_alpha.database: Database ready at /tmp/tmppndkszc7.db
+ok
+test_alpaca_price_above_candle_high_extends_the_high (test_main_composition.TestMarkPaperPositionsFoldsInAlpacaRange) ... 2026-12-07 00:13:01 INFO    atlas_alpha.database: Database ready at /tmp/tmpqu2t_75j.db
+ok
+test_alpaca_price_below_candle_low_extends_the_low (test_main_composition.TestMarkPaperPositionsFoldsInAlpacaRange) ... 2026-12-07 00:13:01 INFO    atlas_alpha.database: Database ready at /tmp/tmpaslviq0p.db
+ok
+test_alpaca_price_inside_existing_range_changes_nothing (test_main_composition.TestMarkPaperPositionsFoldsInAlpacaRange) ... 2026-12-07 00:13:01 INFO    atlas_alpha.database: Database ready at /tmp/tmpa20u4l8m.db
+ok
+test_falls_back_to_candle_high_low_when_alpaca_unavailable (test_main_composition.TestMarkPaperPositionsFoldsInAlpacaRange) ... 2026-12-07 00:13:01 INFO    atlas_alpha.database: Database ready at /tmp/tmpnrivkpxa.db
+ok
+test_scan_advances_an_already_open_paper_position (test_main_composition.TestScanMarksPaperPositions) ... 2026-12-07 00:13:02 INFO    atlas_alpha.database: Database ready at /tmp/tmp7_q40hen.db
+2026-12-07 00:13:02 INFO    atlas_alpha: === scan cycle start ===
+2026-12-07 00:13:02 INFO    atlas_alpha: Discovered 0 ideas across 0 unique setups
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping AAPL: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping AMZN: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping GOOGL: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping META: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping MSFT: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping NVDA: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping QQQ: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping SPY: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: Skipping TSLA: insufficient history
+2026-12-07 00:13:02 INFO    atlas_alpha: === scan cycle done ===
+ok
+test_alpha_json_gate_failures_persisted_nonempty (test_main_composition.TestScanPersistsGateFailuresBeforeAlertWorthy) ... 2026-12-07 00:13:03 INFO    atlas_alpha.database: Database ready at /tmp/tmpqb62_gn1.db
+2026-12-07 00:13:03 INFO    atlas_alpha: === scan cycle start ===
+2026-12-07 00:13:03 INFO    atlas_alpha: Discovered 0 ideas across 0 unique setups
+2026-12-07 00:13:03 WARNING atlas_alpha: fundamentals failed for AAPL: offline test
+2026-12-07 00:13:06 INFO    atlas_alpha: AAPL gated: confidence 55 < 999; investigation 44 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:06 INFO    atlas_alpha: AAPL: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:06 WARNING atlas_alpha: fundamentals failed for AMZN: offline test
+2026-12-07 00:13:09 INFO    atlas_alpha: AMZN gated: confidence 55 < 999; investigation 53 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:09 INFO    atlas_alpha: AMZN: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:09 WARNING atlas_alpha: fundamentals failed for GOOGL: offline test
+2026-12-07 00:13:11 INFO    atlas_alpha: GOOGL gated: confidence 55 < 999; investigation 53 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:11 INFO    atlas_alpha: GOOGL: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:11 WARNING atlas_alpha: fundamentals failed for META: offline test
+2026-12-07 00:13:13 INFO    atlas_alpha: META gated: confidence 55 < 999; investigation 53 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:13 INFO    atlas_alpha: META: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:13 WARNING atlas_alpha: fundamentals failed for MSFT: offline test
+2026-12-07 00:13:16 INFO    atlas_alpha: MSFT gated: confidence 55 < 999; investigation 45 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:16 INFO    atlas_alpha: MSFT: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:16 WARNING atlas_alpha: fundamentals failed for NVDA: offline test
+2026-12-07 00:13:19 INFO    atlas_alpha: NVDA gated: confidence 55 < 999; investigation 44 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:19 INFO    atlas_alpha: NVDA: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:19 WARNING atlas_alpha: fundamentals failed for QQQ: offline test
+2026-12-07 00:13:19 INFO    atlas_alpha: QQQ gated: confidence 55 < 999; investigation 53 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:19 INFO    atlas_alpha: QQQ: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:19 WARNING atlas_alpha: fundamentals failed for SPY: offline test
+2026-12-07 00:13:19 INFO    atlas_alpha: SPY gated: confidence 55 < 999; investigation 53 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:19 INFO    atlas_alpha: SPY: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:19 WARNING atlas_alpha: fundamentals failed for TSLA: offline test
+2026-12-07 00:13:21 INFO    atlas_alpha: TSLA gated: confidence 55 < 999; investigation 49 < 55; conviction Low: pillars disagree
+2026-12-07 00:13:21 INFO    atlas_alpha: TSLA: confidence 55 | notify=False (alpha gates)
+2026-12-07 00:13:21 INFO    atlas_alpha: === scan cycle done ===
+ok
+test_wallet_add_then_wallets_cli_commands_do_not_crash (test_main_composition.TestWalletTrackerCliWiring) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmp_9itinl1.db
+2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmp_9itinl1.db
+2026-12-07 00:13:22 WARNING atlas_alpha.wallet_tracker: Hyperliquid position fetch failed for 0xabc123: no network in tests
+ok
+test_wallet_tracker_is_wired_in_composition_root (test_main_composition.TestWalletTrackerCliWiring) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmp2b74mcxb.db
+ok
+test_parses_successful_response (test_market_data.TestAlpacaLatestPrice) ... ok
+test_returns_none_on_malformed_response (test_market_data.TestAlpacaLatestPrice) ... 2026-12-07 00:13:22 WARNING atlas_alpha.market_data: Alpaca latest-price fetch failed for AAPL: 'trades'
+ok
+test_returns_none_on_network_failure_never_raises (test_market_data.TestAlpacaLatestPrice) ... 2026-12-07 00:13:22 WARNING atlas_alpha.market_data: Alpaca latest-price fetch failed for AAPL: network unreachable
+ok
+test_returns_none_when_credentials_not_configured (test_market_data.TestAlpacaLatestPrice) ... ok
+test_a_wrapped_error_names_its_cause (test_network_honesty.TestDescribeFetchError) ... ok
+test_class_and_message_on_one_short_line (test_network_honesty.TestDescribeFetchError) ... ok
+test_a_good_fetch_makes_one_call_and_clears_the_error (test_network_honesty.TestEmptyFetchIsDiagnosed) ... ok
+test_an_empty_result_is_still_never_cached (test_network_honesty.TestEmptyFetchIsDiagnosed) ... ok
+test_an_empty_result_with_no_exception_says_so (test_network_honesty.TestEmptyFetchIsDiagnosed) ... ok
+test_an_intercepted_fetch_records_the_certificate_error (test_network_honesty.TestEmptyFetchIsDiagnosed) ... ok
+test_diagnostics_are_capped_per_run (test_network_honesty.TestEmptyFetchIsDiagnosed) ... ok
+test_the_diagnostic_never_replaces_the_result (test_network_honesty.TestEmptyFetchIsDiagnosed) ... ok
+test_the_diagnostic_uses_the_same_request (test_network_honesty.TestEmptyFetchIsDiagnosed) ... ok
+test_a_raised_fetch_error_records_class_and_message (test_network_honesty.TestFetchLogReasons) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmp3s18g1dw.db
+2026-12-07 00:13:22 WARNING atlas_alpha.league: arena-run: mark failed for TSLA (fetch: nodename nor servname provided)
+2026-12-07 00:13:22 WARNING atlas_alpha.league: arena-run: history fetch failed for AAPL: nodename nor servname provided
+ok
+test_an_empty_mark_fetch_records_why_and_marks_the_same (test_network_honesty.TestFetchLogReasons) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmptcbr4igk.db
+2026-12-07 00:13:22 WARNING atlas_alpha.league: arena-run: skipped TSLA, bar failed sanity (no_bars)
+2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmpdhifaoss.db
+2026-12-07 00:13:22 WARNING atlas_alpha.league: arena-run: skipped TSLA, bar failed sanity (no_bars)
+ok
+test_an_empty_signal_fetch_records_why (test_network_honesty.TestFetchLogReasons) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmpczstqaf5.db
+ok
+test_without_a_recorded_error_the_reason_is_plain_no_bars (test_network_honesty.TestFetchLogReasons) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmpx9vfoyzw.db
+ok
+test_a_blank_or_long_reason_is_tidied (test_network_honesty.TestRecordSkip) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmp1miu_zr_.db
+ok
+test_a_skip_does_not_count_as_liveness (test_network_honesty.TestRecordSkip) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmpyrv8rri9.db
+ok
+test_one_skipped_row_with_the_reason_and_nothing_else (test_network_honesty.TestRecordSkip) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmpu22j6m1i.db
+ok
+test_skips_after_an_old_ok_run_still_end_in_a_missed_run (test_network_honesty.TestRecordSkip) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmpoj4pwps6.db
+ok
+test_plain_arena_run_is_unchanged (test_network_honesty.TestSkipReasonCli) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmp2zhsvzdt.db
+2026-12-07 00:13:22 INFO    atlas_alpha.arena_health: arena-run c4e06ee469fb463d96a584d3234386b7: started
+2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmp2zhsvzdt.db
+ok
+test_skip_reason_records_a_skip_and_fetches_nothing (test_network_honesty.TestSkipReasonCli) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmpad35hlif.db
+2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmpad35hlif.db
+ok
+test_api_failure_skips_gracefully (test_office_hours.TestGenerationAndEnforcement) ... 2026-12-07 00:13:22 INFO    atlas_alpha.database: Database ready at /tmp/tmptprdy24y.db
+2026-12-07 00:13:22 WARNING atlas_alpha.professor: Office Hours: model call failed: network unreachable
+2026-12-07 00:13:22 INFO    atlas_alpha.office_hours: Office Hours: generation failed/rejected -- skipping today's lesson
+ok
+test_bare_directive_in_model_output_is_rejected_not_sanitized (test_office_hours.TestGenerationAndEnforcement) ... 2026-12-07 00:13:22 WARNING atlas_alpha.professor: Office Hours: model output rejected (bare directive)
+2026-12-07 00:13:22 WARNING atlas_alpha.professor: Office Hours: model output rejected (bare directive)
+ok
+test_bare_directive_output_means_no_lesson_stored (test_office_hours.TestGenerationAndEnforcement) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmp26_b54gl.db
+2026-12-07 00:13:23 WARNING atlas_alpha.professor: Office Hours: model output rejected (bare directive)
+2026-12-07 00:13:23 INFO    atlas_alpha.office_hours: Office Hours: generation failed/rejected -- skipping today's lesson
+ok
+test_malformed_empty_response_skips_gracefully (test_office_hours.TestGenerationAndEnforcement) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpa2m1dugs.db
+2026-12-07 00:13:23 WARNING atlas_alpha.professor: Office Hours: empty/malformed model response
+2026-12-07 00:13:23 INFO    atlas_alpha.office_hours: Office Hours: generation failed/rejected -- skipping today's lesson
+ok
+test_no_client_configured_skips_generation_without_crashing (test_office_hours.TestGenerationAndEnforcement) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpceg0ob2a.db
+2026-12-07 00:13:23 INFO    atlas_alpha.office_hours: Office Hours: no client configured (unset ANTHROPIC_API_KEY) -- skipping generation
+ok
+test_quiz_answer_path_never_touches_the_model (test_office_hours.TestGenerationAndEnforcement) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpbpw4otiv.db
+ok
+test_successful_generation_stores_lesson_with_prompt_version_and_model (test_office_hours.TestGenerationAndEnforcement) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmp_ddvob1d.db
+2026-12-07 00:13:23 INFO    atlas_alpha.office_hours: Office Hours: lesson generated (scoring_weight_history, #1)
+ok
+test_research_verdict_answer_is_trades_shortfall (test_office_hours.TestQuizAnswers) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmp60pfnwpb.db
+ok
+test_weeks_to_reach_matches_hand_computation (test_office_hours.TestQuizAnswers) ... ok
+test_no_records_means_no_candidate (test_office_hours.TestSelectionAndDeduplication) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpqdz3ul35.db
+ok
+test_used_decision_is_not_selected_again (test_office_hours.TestSelectionAndDeduplication) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpmt5lactw.db
+2026-12-07 00:13:23 INFO    atlas_alpha.office_hours: Office Hours: lesson generated (scoring_weight_history, #1)
+ok
+test_second_day_reveals_first_days_answer_and_generates_new_lesson (test_office_hours.TestTwoDayChain) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpcapp468h.db
+2026-12-07 00:13:23 INFO    atlas_alpha.office_hours: Office Hours: lesson generated (scoring_weight_history, #1)
+2026-12-07 00:13:23 INFO    atlas_alpha.office_hours: Office Hours: lesson generated (research_verdict, #1)
+ok
+test_crypto_wrong_key_shape_rejected (test_portfolio_sync.TestPortfolioSync) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpryh7kfh2.db
+ok
+test_malformed_file_fails_loudly_and_changes_nothing (test_portfolio_sync.TestPortfolioSync) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpar3waafp.db
+2026-12-07 00:13:23 INFO    atlas_alpha.portfolio_sync: Portfolio sync: 3 holdings synced, 0 stale rows removed
+ok
+test_missing_file_fails_loudly_and_changes_nothing (test_portfolio_sync.TestPortfolioSync) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpc3dy6p43.db
+ok
+test_never_writes_to_source_file (test_portfolio_sync.TestPortfolioSync) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmp7g6ot9uv.db
+2026-12-07 00:13:23 INFO    atlas_alpha.portfolio_sync: Portfolio sync: 3 holdings synced, 0 stale rows removed
+ok
+test_preserves_manually_set_sector_on_resync (test_portfolio_sync.TestPortfolioSync) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpp0zvgex1.db
+2026-12-07 00:13:23 INFO    atlas_alpha.portfolio_sync: Portfolio sync: 3 holdings synced, 0 stale rows removed
+2026-12-07 00:13:23 INFO    atlas_alpha.portfolio_sync: Portfolio sync: 3 holdings synced, 0 stale rows removed
+ok
+test_sold_holding_is_removed_on_resync (test_portfolio_sync.TestPortfolioSync) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpoo1rxrv2.db
+2026-12-07 00:13:23 INFO    atlas_alpha.portfolio_sync: Portfolio sync: 3 holdings synced, 0 stale rows removed
+2026-12-07 00:13:23 INFO    atlas_alpha.portfolio_sync: Portfolio sync: 2 holdings synced, 1 stale rows removed
+ok
+test_valid_file_syncs_correctly (test_portfolio_sync.TestPortfolioSync) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpm6mu5rlr.db
+2026-12-07 00:13:23 INFO    atlas_alpha.portfolio_sync: Portfolio sync: 3 holdings synced, 0 stale rows removed
+ok
+test_predictions_delete_is_structurally_rejected (test_prediction_ledger.TestAppendOnlyEnforcement) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmpnrhp41yz.db
+ok
+test_predictions_update_is_structurally_rejected (test_prediction_ledger.TestAppendOnlyEnforcement) ... 2026-12-07 00:13:23 INFO    atlas_alpha.database: Database ready at /tmp/tmp4yw4jjpu.db
+ok
+test_registrations_delete_is_structurally_rejected (test_prediction_ledger.TestAppendOnlyEnforcement) ... 2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmpb7yvskq_.db
+ok
+test_registrations_update_is_structurally_rejected (test_prediction_ledger.TestAppendOnlyEnforcement) ... 2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmpwbruyxt9.db
+ok
+test_resolutions_delete_is_structurally_rejected (test_prediction_ledger.TestAppendOnlyEnforcement) ... 2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmpq4keir25.db
+ok
+test_resolutions_update_is_structurally_rejected (test_prediction_ledger.TestAppendOnlyEnforcement) ... 2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmpq6wnmc5x.db
+ok
+test_brier_score_never_affects_graduated_weight (test_prediction_ledger.TestBrierScore) ... 2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmplg_z2ztw.db
+2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmp70co9du_.db
+ok
+test_computed_correctly_over_predictions_with_probability (test_prediction_ledger.TestBrierScore) ... 2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmpmqz00kvh.db
+ok
+test_excludes_null_probability_rows_from_a_mixed_set (test_prediction_ledger.TestBrierScore) ... 2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmphi61a98a.db
+ok
+test_none_when_no_prediction_has_a_probability (test_prediction_ledger.TestBrierScore) ... 2026-12-07 00:13:24 INFO    atlas_alpha.database: Database ready at /tmp/tmp30uewidt.db
+ok
+test_10b5_1_entry_present (test_prediction_ledger.TestForm4RetroactiveRegistration) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmphhwegy6u.db
+ok
+test_all_three_dated_2026_07_26 (test_prediction_ledger.TestForm4RetroactiveRegistration) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmpb212h17x.db
+ok
+test_cluster_entry_carries_the_real_numbers (test_prediction_ledger.TestForm4RetroactiveRegistration) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmpkrjg55le.db
+ok
+test_form4_buy_cluster_stays_zero_weight_with_no_predictions (test_prediction_ledger.TestForm4RetroactiveRegistration) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmpecxgntlv.db
+ok
+test_idempotent_second_call_creates_no_duplicates (test_prediction_ledger.TestForm4RetroactiveRegistration) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmp10ej6az8.db
+ok
+test_seeds_exactly_three_entries (test_prediction_ledger.TestForm4RetroactiveRegistration) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmpn7vg5koq.db
+ok
+test_sell_weight_entry_carries_the_real_number (test_prediction_ledger.TestForm4RetroactiveRegistration) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmpnx83z3dl.db
+ok
+test_above_threshold_scales_by_formula (test_prediction_ledger.TestGraduatedWeight) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmpt_d8d6eq.db
+ok
+test_at_or_below_wilson_threshold_stays_zero (test_prediction_ledger.TestGraduatedWeight) ... 2026-12-07 00:13:25 INFO    atlas_alpha.database: Database ready at /tmp/tmp_if8j_bd.db
+ok
+test_below_graduation_n_stays_zero (test_prediction_ledger.TestGraduatedWeight) ... 2026-12-07 00:13:26 INFO    atlas_alpha.database: Database ready at /tmp/tmpizrgbw2g.db
+ok
+test_source_classes_are_independent (test_prediction_ledger.TestGraduatedWeight) ... 2026-12-07 00:13:26 INFO    atlas_alpha.database: Database ready at /tmp/tmp0nkkjeck.db
+ok
+test_unregistered_source_class_returns_zero (test_prediction_ledger.TestGraduatedWeight) ... 2026-12-07 00:13:26 INFO    atlas_alpha.database: Database ready at /tmp/tmpo34ofyxd.db
+ok
+test_weight_cap_is_respected (test_prediction_ledger.TestGraduatedWeight) ... 2026-12-07 00:13:26 INFO    atlas_alpha.database: Database ready at /tmp/tmpzhq3n5bh.db
+ok
+test_log_prediction_allows_null_predicted_prob (test_prediction_ledger.TestLogPredictionAndResolve) ... 2026-12-07 00:13:27 INFO    atlas_alpha.database: Database ready at /tmp/tmpyly0cq7t.db
+ok
+test_log_prediction_persists_and_links_to_registration (test_prediction_ledger.TestLogPredictionAndResolve) ... 2026-12-07 00:13:27 INFO    atlas_alpha.database: Database ready at /tmp/tmp2igmyk_v.db
+ok
+test_resolve_does_not_mutate_the_prediction_row (test_prediction_ledger.TestLogPredictionAndResolve) ... 2026-12-07 00:13:27 INFO    atlas_alpha.database: Database ready at /tmp/tmpwp5mlpjo.db
+ok
+test_resolve_persists_and_links_to_prediction (test_prediction_ledger.TestLogPredictionAndResolve) ... 2026-12-07 00:13:27 INFO    atlas_alpha.database: Database ready at /tmp/tmpxn7nq82a.db
+ok
+test_resolving_the_same_prediction_twice_raises_integrity_error (test_prediction_ledger.TestLogPredictionAndResolve) ... 2026-12-07 00:13:27 INFO    atlas_alpha.database: Database ready at /tmp/tmpshmqrrf8.db
+ok
+test_source_class_is_derived_from_registration_not_caller_supplied (test_prediction_ledger.TestLogPredictionAndResolve) ... 2026-12-07 00:13:27 INFO    atlas_alpha.database: Database ready at /tmp/tmpe5wano1u.db
+ok
+test_content_hash_deterministic_for_identical_input (test_prediction_ledger.TestRegister) ... ok
+test_content_hash_differs_when_a_field_changes (test_prediction_ledger.TestRegister) ... ok
+test_register_accepts_created_at_override (test_prediction_ledger.TestRegister) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmp0syu1eh0.db
+ok
+test_register_returns_id_and_persists_row (test_prediction_ledger.TestRegister) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmpi47757r1.db
+ok
+test_registered_row_carries_nonempty_content_hash (test_prediction_ledger.TestRegister) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmp3f61jd9d.db
+ok
+test_all_six_triggers_exist (test_prediction_ledger.TestSchema) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmppg6nh6zh.db
+ok
+test_all_three_tables_exist (test_prediction_ledger.TestSchema) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmpwqqnb9n8.db
+ok
+test_log_prediction_inside_a_transaction_does_not_deadlock (test_prediction_ledger.TestSharedConnection) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmpy0ppuckp.db
+ok
+test_log_prediction_with_conn_rolls_back_with_the_transaction (test_prediction_ledger.TestSharedConnection) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmptw2humqk.db
+ok
+test_log_prediction_with_conn_still_rejects_an_unknown_registration (test_prediction_ledger.TestSharedConnection) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmp3ba4n4ny.db
+ok
+test_resolve_inside_a_transaction_does_not_deadlock (test_prediction_ledger.TestSharedConnection) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmpa7x6kkyi.db
+ok
+test_same_content_hash_with_or_without_conn (test_prediction_ledger.TestSharedConnection) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmp0z8wh_zu.db
+ok
+test_clean_run_carries_every_field_the_wrapper_reads (test_repair_followups.TestArenaRunCliOutputPinsTheWrapperContract) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmp5kl5q28w.db
+2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmp5kl5q28w.db
+2026-12-07 00:13:28 INFO    atlas_alpha.arena_health: arena-run 4f7250a81449459c9d116877f3e85e33: started
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+ok
+test_degraded_run_carries_every_field_the_wrapper_reads (test_repair_followups.TestArenaRunCliOutputPinsTheWrapperContract) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmppu2vkfwx.db
+2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmppu2vkfwx.db
+2026-12-07 00:13:28 INFO    atlas_alpha.arena_health: arena-run 9bead23237dd41758442f5433eca49be: started
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: quarantined SPY #1, invalid plan (entry_price, stop_price, targets)
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for SPY: nodename nor servname provided
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for QQQ: nodename nor servname provided
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for AAPL: nodename nor servname provided
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for MSFT: nodename nor servname provided
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for NVDA: nodename nor servname provided
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for AMZN: nodename nor servname provided
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for GOOGL: nodename nor servname provided
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for META: nodename nor servname provided
+2026-12-07 00:13:28 WARNING atlas_alpha.league: arena-run: history fetch failed for TSLA: nodename nor servname provided
+ok
+test_open_positions_is_unchanged (test_repair_followups.TestScanLeavesArenaPositionsAlone) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmpk4wkb6bh.db
+ok
+test_open_scan_positions_excludes_arena_rows (test_repair_followups.TestScanLeavesArenaPositionsAlone) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmpbcyno5v0.db
+ok
+test_scan_marking_never_touches_an_arena_position (test_repair_followups.TestScanLeavesArenaPositionsAlone) ... 2026-12-07 00:13:28 INFO    atlas_alpha.database: Database ready at /tmp/tmpjpw2xyxs.db
+ok
+test_scan_marking_still_marks_its_own_positions (test_repair_followups.TestScanLeavesArenaPositionsAlone) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpndun4sy6.db
+ok
+test_the_fetch_log_names_the_bad_bar_and_marking_stops_there (test_repair_followups2.TestBadReplayedBarIsLogged) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpt29o81vs.db
+2026-12-07 00:13:29 WARNING atlas_alpha.league: arena-run: stopped at bad bar 2026-10-27 for TSLA (inconsistent_ohlc)
+ok
+test_values_rounding_below_one_bar_are_refused (test_repair_followups2.TestHoldingPeriodUnderOneBar) ... ok
+test_values_rounding_to_one_bar_or_more_are_unchanged (test_repair_followups2.TestHoldingPeriodUnderOneBar) ... ok
+test_every_current_migration_is_in_the_frozen_list (test_repair_followups2.TestMigrationOnAnExistingDatabase) ... ok
+test_every_migration_applies_and_old_rows_survive (test_repair_followups2.TestMigrationOnAnExistingDatabase) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpypi9szbu.db
+ok
+test_new_code_writes_and_reads_beside_the_old_rows (test_repair_followups2.TestMigrationOnAnExistingDatabase) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpwvpbp5cy.db
+ok
+test_opening_again_changes_nothing (test_repair_followups2.TestMigrationOnAnExistingDatabase) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpdrioxewk.db
+2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpdrioxewk.db
+2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpdrioxewk.db
+ok
+test_tables_added_since_are_created (test_repair_followups2.TestMigrationOnAnExistingDatabase) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpkptmvf8x.db
+ok
+test_the_append_only_trigger_still_holds_after_migrating (test_repair_followups2.TestMigrationOnAnExistingDatabase) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpxl5ja1rb.db
+ok
+test_a_lagging_symbol_is_refused_while_a_fresh_peer_opens (test_repair_followups2.TestNoOpenOnAStuckFeed) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmp2357esai.db
+2026-12-07 00:13:29 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #1 registered as prediction #1 under arena:bollinger_fade:51ea127d
+2026-12-07 00:13:29 WARNING atlas_alpha.league: arena-run: refused to open Bollinger Fade/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+2026-12-07 00:13:29 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #2 registered as prediction #2 under arena:vwap_reversion:af138303
+2026-12-07 00:13:29 WARNING atlas_alpha.league: arena-run: refused to open VWAP Reversion/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+ok
+test_a_uniformly_stale_batch_opens_nothing (test_repair_followups2.TestNoOpenOnAStuckFeed) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpwws1qmfv.db
+2026-12-07 00:13:29 WARNING atlas_alpha.league: arena-run: refused to open Bollinger Fade/AAPL, latest bar failed sanity (stuck_feed (newest bar 2026-10-25 is 3 weekdays behind 2026-10-28))
+2026-12-07 00:13:29 WARNING atlas_alpha.league: arena-run: refused to open Bollinger Fade/MSFT, latest bar failed sanity (stuck_feed (newest bar 2026-10-25 is 3 weekdays behind 2026-10-28))
+2026-12-07 00:13:29 WARNING atlas_alpha.league: arena-run: refused to open VWAP Reversion/AAPL, latest bar failed sanity (stuck_feed (newest bar 2026-10-25 is 3 weekdays behind 2026-10-28))
+2026-12-07 00:13:29 WARNING atlas_alpha.league: arena-run: refused to open VWAP Reversion/MSFT, latest bar failed sanity (stuck_feed (newest bar 2026-10-25 is 3 weekdays behind 2026-10-28))
+ok
+test_an_existing_position_still_marks_and_replays_as_before (test_repair_followups2.TestNoOpenOnAStuckFeed) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpffsrgpqu.db
+2026-12-07 00:13:29 INFO    atlas_alpha.league: arena-run: processed TSLA bar 2026-10-25 (no action)
+2026-12-07 00:13:29 INFO    atlas_alpha.league: arena-run: processed TSLA bar 2026-10-26 (no action)
+2026-12-07 00:13:29 INFO    atlas_alpha.league: arena-run: processed TSLA bar 2026-10-27 (no action)
+ok
+test_an_open_above_the_high_fails (test_repair_followups2.TestOpenPriceIsChecked) ... ok
+test_an_open_at_the_high_or_low_passes (test_repair_followups2.TestOpenPriceIsChecked) ... ok
+test_an_open_below_the_low_fails (test_repair_followups2.TestOpenPriceIsChecked) ... ok
+test_float_noise_at_the_edge_passes (test_repair_followups2.TestOpenPriceIsChecked) ... ok
+test_a_current_feed_still_reads_ok (test_repair_followups2.TestStuckFeedInTheRun) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpy3ibusjr.db
+ok
+test_a_mark_on_a_stuck_symbol_is_flagged_but_marking_unchanged (test_repair_followups2.TestStuckFeedInTheRun) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpt5rtdb6b.db
+ok
+test_the_signal_fetch_is_logged_as_stuck_and_data_is_partial (test_repair_followups2.TestStuckFeedInTheRun) ... 2026-12-07 00:13:29 INFO    atlas_alpha.database: Database ready at /tmp/tmpcutkannb.db
+ok
+test_a_future_dated_bar_does_not_set_the_newest (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_a_monday_run_on_thursday_bars_is_flagged (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_a_symbol_behind_the_others_is_flagged (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_a_weekend_run_expects_friday (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_before_the_session_settles_yesterday_is_current (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_every_symbol_current_flags_nothing (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_every_symbol_two_weekdays_behind_is_flagged (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_failed_and_empty_fetches_are_left_to_their_own_reasons (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_one_weekday_behind_is_allowed_for_a_holiday (test_repair_followups2.TestStuckFeedReasons) ... ok
+test_a_current_marking_fetch_is_not_flagged_for_the_signal_one (test_repair_followups2.TestTheMarkStageIsJudgedOnItsOwnFetch) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpfbetvcgl.db
+2026-12-07 00:13:30 INFO    atlas_alpha.league: arena-run: processed TSLA bar 2026-10-27 (no action)
+2026-12-07 00:13:30 INFO    atlas_alpha.league: arena-run: processed TSLA bar 2026-10-28 (no action)
+ok
+test_a_flagged_mark_entry_keeps_the_usual_keys_only (test_repair_followups2.TestTheMarkStageIsJudgedOnItsOwnFetch) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmp6ch13tb1.db
+ok
+test_a_position_outside_the_universe_is_judged_too (test_repair_followups2.TestTheMarkStageIsJudgedOnItsOwnFetch) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpbn_nu9ho.db
+ok
+test_a_stuck_marking_fetch_is_flagged_though_the_signal_one_is_not (test_repair_followups2.TestTheMarkStageIsJudgedOnItsOwnFetch) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpsvmgukqj.db
+ok
+test_delete_is_structurally_rejected (test_research_lab_healing.TestAppendOnlyEnforcement) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmp4n106wt_.db
+ok
+test_update_is_structurally_rejected (test_research_lab_healing.TestAppendOnlyEnforcement) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpezgem5l_.db
+ok
+test_breakeven_uses_rule_ratio_not_flat_50 (test_research_lab_healing.TestBreakevenAndZMath) ... ok
+test_z_score_matches_hand_computation (test_research_lab_healing.TestBreakevenAndZMath) ... ok
+test_significant_negative_edge_rejects (test_research_lab_healing.TestDeployAndReject) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpa18p1yas.db
+ok
+test_significant_positive_edge_deploys (test_research_lab_healing.TestDeployAndReject) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmp7mzalm2d.db
+ok
+test_a_nudge_that_cannot_raise_the_bar_count_is_refused (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpo9drl_fb.db
+ok
+test_a_nudge_the_backtester_would_not_see_is_refused (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpw4motxba.db
+2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpzqcy7fq6.db
+2026-12-07 00:13:30 INFO    atlas_alpha.database: Database ready at /tmp/tmpvj1o4key.db
+ok
+test_a_step_that_rounds_to_no_change_still_moves_one (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmph8oj94sf.db
+ok
+test_a_step_that_rounds_to_the_run_count_still_moves_one (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmpzuh0b3b4.db
+2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmpw1loaxlq.db
+ok
+test_a_value_above_the_whole_number_cap_is_not_moved_down (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmp4rz7myf4.db
+ok
+test_a_value_below_the_bound_is_raised_to_a_whole_number (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmp145eob63.db
+ok
+test_backtester_rounds_a_float_bar_count (test_research_lab_healing.TestHealing) ... ok
+test_decimal_param_reason_is_unchanged (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmp3uw5pxnj.db
+ok
+test_lab_run_after_a_hold_time_nudge_does_not_crash (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmp1n8n6pa_.db
+ok
+test_no_dominant_exit_reason_means_no_healing_permitted (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmpy_8y7gus.db
+ok
+test_no_room_inside_the_bound_means_no_healing (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmpwgtg5ce7.db
+ok
+test_no_whole_number_inside_the_bound_is_refused (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmpt4hgqk1y.db
+ok
+test_nudge_halts_at_bound_and_reports_no_healing_permitted (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmp3f_45xlz.db
+ok
+test_nudge_resets_stale_historical_and_forward_evidence (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmp3xza6rli.db
+ok
+test_original_value_ties_break_by_insert_order (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmpeen4gldg.db
+ok
+test_stop_dominant_ambiguous_edge_nudges_stop_pct (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmp4azpon5i.db
+ok
+test_time_dominant_ambiguous_edge_nudges_max_holding_bars (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:31 INFO    atlas_alpha.database: Database ready at /tmp/tmpg9pszxtr.db
+ok
+test_whole_number_nudges_never_pass_the_upper_bound (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpd1a7eexq.db
+2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpj7l1vi78.db
+2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmp09s11ftk.db
+2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpn1p3xcl1.db
+2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpl5zinp0q.db
+ok
+test_whole_number_nudges_round_rather_than_truncate (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpr1_bd_1h.db
+ok
+test_whole_number_reason_shows_the_real_change_and_range (test_research_lab_healing.TestHealing) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpppr_m4y0.db
+ok
+test_attempt_heal_is_public_and_still_nudges (test_research_lab_healing.TestPublicAttemptHeal) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpjdbmv0qi.db
+ok
+test_a_signal_spike_is_not_hidden_by_exit_neighbours (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_an_exit_spike_is_not_hidden_by_signal_neighbours (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_chosen_not_significant (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_each_group_at_half_is_a_plateau (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_exactly_half_is_a_plateau (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_just_under_half_is_fragile (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_no_neighbours_cannot_be_judged (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_spike_is_fragile (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_too_few_trades (test_research_lab_plateau.TestClassifyPlateau) ... ok
+test_a_drifted_or_missing_default_is_caught (test_research_lab_plateau.TestDefaultsMatchGenerateSignals) ... ok
+test_defaults_match_generate_signals_source_exactly (test_research_lab_plateau.TestDefaultsMatchGenerateSignals) ... ok
+test_a_plateau_check_error_never_loses_the_run (test_research_lab_plateau.TestHistoricalTestPlateau) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpx4rjrcio.db
+ok
+test_each_neighbour_is_scored_against_its_own_breakeven (test_research_lab_plateau.TestHistoricalTestPlateau) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmppdj02_si.db
+ok
+test_neighbours_never_write_backtest_runs (test_research_lab_plateau.TestHistoricalTestPlateau) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmp_0ywgh6_.db
+ok
+test_plateau_is_not_flagged (test_research_lab_plateau.TestHistoricalTestPlateau) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmph7we3x9h.db
+ok
+test_record_counts_signal_and_exit_neighbours_apart (test_research_lab_plateau.TestHistoricalTestPlateau) ... 2026-12-07 00:13:32 INFO    atlas_alpha.database: Database ready at /tmp/tmpik9l80ms.db
+ok
+test_record_shows_each_neighbour (test_research_lab_plateau.TestHistoricalTestPlateau) ... 2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmp0_j0bgdt.db
+ok
+test_spike_is_flagged_fragile (test_research_lab_plateau.TestHistoricalTestPlateau) ... 2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmprbgeexm9.db
+ok
+test_a_type_with_only_fast_does_not_raise (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_a_value_that_rounds_back_to_itself_is_skipped (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_an_rsi_threshold_of_exactly_100_is_skipped (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_each_param_moves_20_percent_both_ways (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_fast_slow_guard_only_drops_fast_slow_neighbours (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_integer_params_round_and_always_move_at_least_one (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_irrelevant_fast_slow_keys_drop_nothing (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_legacy_float_bar_counts_move_from_the_run_count (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_missing_params_use_the_rule_defaults (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_neighbours_with_fast_not_below_slow_are_skipped (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_non_positive_values_are_skipped (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_only_one_param_changes_per_neighbour (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_rsi_thresholds_stay_inside_0_to_100 (test_research_lab_plateau.TestNeighbourSettings) ... ok
+test_every_rule_type_completes_without_an_error (test_research_lab_plateau.TestRealBacktestIntegration) ... 2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmph3x71u0e.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmpz49q8igb.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmpuhzembgx.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmpn69h7l65.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmpbl68hday.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmpen4vqpoc.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmpd2km1_3z.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmpsi4syjr0.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmpmtbnu3tk.db
+2026-12-07 00:13:33 INFO    atlas_alpha.database: Database ready at /tmp/tmp9bq4a652.db
+2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmp45zh5ukf.db
+2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmp8tul7_ts.db
+2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmp1o5nfgfa.db
+2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmpe70yfxx9.db
+2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmp3e6u9oe5.db
+2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmpukwh7y8u.db
+ok
+test_one_backtest_runs_row_and_a_plateau_record (test_research_lab_plateau.TestRealBacktestIntegration) ... 2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmputjf8jq5.db
+ok
+test_a_few_lucky_trades_never_clear (test_research_lab_plateau.TestSettingRecord) ... ok
+test_breakeven_follows_the_settings_own_stop_and_target (test_research_lab_plateau.TestSettingRecord) ... ok
+test_edge_is_win_rate_minus_breakeven (test_research_lab_plateau.TestSettingRecord) ... ok
+test_no_trades_has_no_edge (test_research_lab_plateau.TestSettingRecord) ... ok
+test_signal_param_neighbours_get_their_own_signals (test_research_lab_plateau.TestSignalNeighboursRegenerate) ... 2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmp5dccynu4.db
+ok
+test_fragile_does_not_change_the_verdict (test_research_lab_plateau.TestVerdictUnchanged) ... 2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmpimb_ol4b.db
+2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmpj9cu4rrb.db
+ok
+test_missing_plateau_record_reads_as_none (test_research_lab_plateau.TestVerdictUnchanged) ... 2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmpcbhahyhu.db
+ok
+test_summary_report_shows_signal_and_exit_counts (test_research_lab_plateau.TestVerdictUnchanged) ... 2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmpxsp0es_e.db
+ok
+test_summary_report_shows_the_plateau_line (test_research_lab_plateau.TestVerdictUnchanged) ... 2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmpeykfgs8x.db
+ok
+test_fires_long_on_close_below_lower_band (test_research_lab_signals.TestBollingerFade) ... ok
+test_fires_short_on_close_above_upper_band (test_research_lab_signals.TestBollingerFade) ... ok
+test_flat_series_never_fires (test_research_lab_signals.TestBollingerFade) ... ok
+test_does_not_fire_on_wick_only_breach (test_research_lab_signals.TestDonchian55) ... ok
+test_fires_long_on_close_beyond_prior_channel (test_research_lab_signals.TestDonchian55) ... ok
+test_fires_short_on_close_beyond_prior_low (test_research_lab_signals.TestDonchian55) ... ok
+test_fires_on_golden_cross (test_research_lab_signals.TestEmaCross) ... ok
+test_flat_series_never_fires (test_research_lab_signals.TestEmaCross) ... ok
+test_fires_long_on_deep_discount_to_proxy (test_research_lab_signals.TestVwapReversion) ... ok
+test_fires_short_on_deep_premium_to_proxy (test_research_lab_signals.TestVwapReversion) ... ok
+test_small_deviation_does_not_fire (test_research_lab_signals.TestVwapReversion) ... ok
+test_all_non_positive_account_sizes_yields_empty_sizing (test_risk_engine.TestRiskEngine) ... ok
+test_hard_cap_enforced (test_risk_engine.TestRiskEngine) ... ok
+test_negative_account_size_skipped_not_a_crash (test_risk_engine.TestRiskEngine) ... ok
+test_risk_reward (test_risk_engine.TestRiskEngine) ... ok
+test_short_direction (test_risk_engine.TestRiskEngine) ... ok
+test_sizing_respects_risk_cap (test_risk_engine.TestRiskEngine) ... ok
+test_structure (test_risk_engine.TestRiskEngine) ... ok
+test_zero_account_size_skipped_not_a_crash (test_risk_engine.TestRiskEngine) ... ok
+test_only_two_distinct_buyers_is_not_a_cluster (test_sec_filings.TestDetectBuyCluster) ... ok
+test_same_buyer_twice_does_not_count_as_two_distinct_buyers (test_sec_filings.TestDetectBuyCluster) ... ok
+test_three_distinct_buyers_outside_window_is_not_a_cluster (test_sec_filings.TestDetectBuyCluster) ... ok
+test_three_distinct_buyers_within_window_is_a_cluster (test_sec_filings.TestDetectBuyCluster) ... ok
+test_10b5_1_plan_transaction_is_excluded_via_footnote (test_sec_filings.TestSecFilingsService) ... ok
+test_footnote_without_10b5_1_language_does_not_exclude (test_sec_filings.TestSecFilingsService) ... ok
+test_grant_and_exercise_codes_are_excluded_not_discounted (test_sec_filings.TestSecFilingsService) ... ok
+test_mixed_filing_counts_only_p_and_s (test_sec_filings.TestSecFilingsService) ... ok
+test_purchase_and_sale_are_counted (test_sec_filings.TestSecFilingsService) ... ok
+test_unknown_symbol_returns_empty_activity_without_raising (test_sec_filings.TestSecFilingsService) ... ok
+test_a_feed_still_behind_on_a_later_pass_is_still_refused (test_stuck_feed_followups.TestNoRetroactiveOpening) ... 2026-12-07 00:13:34 INFO    atlas_alpha.database: Database ready at /tmp/tmp1erbuypw.db
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #1 registered as prediction #1 under arena:bollinger_fade:51ea127d
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open Bollinger Fade/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #2 registered as prediction #2 under arena:vwap_reversion:af138303
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open VWAP Reversion/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open Bollinger Fade/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open VWAP Reversion/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+ok
+test_a_refused_entry_is_never_opened_at_its_stale_price (test_stuck_feed_followups.TestNoRetroactiveOpening) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpevf7c8f3.db
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #1 registered as prediction #1 under arena:bollinger_fade:51ea127d
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open Bollinger Fade/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #2 registered as prediction #2 under arena:vwap_reversion:af138303
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open VWAP Reversion/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #3 registered as prediction #3 under arena:bollinger_fade:51ea127d
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #4 registered as prediction #4 under arena:vwap_reversion:af138303
+ok
+test_a_refusal_leaves_no_trade_prediction_or_equity_point (test_stuck_feed_followups.TestRefusalsAreNotTrades) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpf0a_ozx5.db
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #1 registered as prediction #1 under arena:bollinger_fade:51ea127d
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open Bollinger Fade/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #2 registered as prediction #2 under arena:vwap_reversion:af138303
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open VWAP Reversion/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-28))
+ok
+test_stuck_yesterday_fresh_today_opens_normally (test_stuck_feed_followups.TestTheFlagDoesNotStick) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmppvoji2gk.db
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #1 registered as prediction #1 under arena:bollinger_fade:51ea127d
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open Bollinger Fade/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-27))
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #2 registered as prediction #2 under arena:vwap_reversion:af138303
+2026-12-07 00:13:35 WARNING atlas_alpha.league: arena-run: refused to open VWAP Reversion/MSFT, latest bar failed sanity (stuck_feed (latest bar 2026-10-26; newest 2026-10-27))
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: prediction #1 (trade #1) voided (corporate_action)
+2026-12-07 00:13:35 INFO    atlas_alpha.league: arena-run: processed AAPL bar 2026-10-28 (no action)
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: prediction #2 (trade #2) voided (corporate_action)
+2026-12-07 00:13:35 INFO    atlas_alpha.league: arena-run: processed AAPL bar 2026-10-28 (no action)
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #3 registered as prediction #3 under arena:bollinger_fade:51ea127d
+2026-12-07 00:13:35 INFO    atlas_alpha.arena_ledger: arena-run ledger: trade #4 registered as prediction #4 under arena:vwap_reversion:af138303
+ok
+test_basic_bands (test_technicals.TestBollingerBands) ... ok
+test_flat_series_has_zero_width (test_technicals.TestBollingerBands) ... ok
+test_insufficient_data_returns_none (test_technicals.TestBollingerBands) ... ok
+test_basic_channel (test_technicals.TestDonchianChannel) ... ok
+test_insufficient_data_returns_none (test_technicals.TestDonchianChannel) ... ok
+test_uses_only_trailing_period (test_technicals.TestDonchianChannel) ... ok
+test_analyze_report (test_technicals.TestIndicators) ... ok
+test_annualized_volatility_computes_real_figure (test_technicals.TestIndicators) ... ok
+test_annualized_volatility_flat_closes_is_genuine_zero (test_technicals.TestIndicators) ... ok
+test_annualized_volatility_insufficient_history_is_none (test_technicals.TestIndicators) ... ok
+test_atr_positive (test_technicals.TestIndicators) ... ok
+test_macd_positive_in_uptrend (test_technicals.TestIndicators) ... ok
+test_relative_strength (test_technicals.TestIndicators) ... ok
+test_rsi_bounds (test_technicals.TestIndicators) ... ok
+test_sma (test_technicals.TestIndicators) ... ok
+test_trend_classification (test_technicals.TestIndicators) ... ok
+test_equal_volume_averages_typical_prices (test_technicals.TestVwapProxy) ... ok
+test_insufficient_data_returns_none (test_technicals.TestVwapProxy) ... ok
+test_weights_by_volume (test_technicals.TestVwapProxy) ... ok
+test_zero_total_volume_returns_none (test_technicals.TestVwapProxy) ... ok
+test_extracts_ticker_direction_prices (test_trader_tracker.TestIdeaExtraction) ... ok
+test_short_detection (test_trader_tracker.TestIdeaExtraction) ... ok
+test_duplicate_open_idea_deduped (test_trader_tracker.TestTrackerDB) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpkfdu2wd_.db
+ok
+test_record_and_resolve (test_trader_tracker.TestTrackerDB) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpf1wzynwm.db
+ok
+test_followers_are_irrelevant (test_trader_tracker.TestTrustScore) ... ok
+test_good_trader_beats_bad (test_trader_tracker.TestTrustScore) ... ok
+test_no_history_zero (test_trader_tracker.TestTrustScore) ... ok
+test_wilson_punishes_small_samples (test_trader_tracker.TestTrustScore) ... ok
+test_confidence_alone_never_alerts (test_v2.TestAlphaScore) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpe5s2ctdn.db
+ok
+test_good_setup_passes_all_gates (test_v2.TestAlphaScore) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpyt_85cz1.db
+ok
+test_negative_edge_blocks_alert (test_v2.TestAlphaScore) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpdda4gjx7.db
+ok
+test_novel_pattern_has_high_learning_value (test_v2.TestAlphaScore) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmp_bhubr3q.db
+ok
+test_poor_portfolio_fit_blocks (test_v2.TestAlphaScore) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpnv8avq9g.db
+ok
+test_calibration_flags_high_confidence_underperformance (test_v2.TestCoach) ... 2026-12-07 00:13:35 INFO    atlas_alpha.database: Database ready at /tmp/tmpmr3911h7.db
+ok
+test_holds_winners_too_briefly_detected (test_v2.TestCoach) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmp4tbks3sh.db
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S0 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper CLOSE S0 @ 103.0 (3.00%, manual)
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S1 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper CLOSE S1 @ 103.0 (3.00%, manual)
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S2 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper CLOSE S2 @ 103.0 (3.00%, manual)
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S3 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper CLOSE S3 @ 103.0 (3.00%, manual)
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S4 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper CLOSE S4 @ 103.0 (3.00%, manual)
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S5 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper CLOSE S5 @ 103.0 (3.00%, manual)
+ok
+test_no_data_returns_informational_fallback_not_crash (test_v2.TestCoach) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmpyu0_qssr.db
+ok
+test_overtrading_detected_from_quick_reentries_after_wins (test_v2.TestCoach) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmppiiwulx_.db
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S0 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long N0 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S1 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long N1 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S2 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long N2 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S3 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long N3 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S4 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long N4 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long S5 @ 100.0
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long N5 @ 100.0
+ok
+test_state_fit_from_journal (test_v2.TestCoach) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmpco1qbfhm.db
+ok
+test_cluster_flagged_in_note_but_never_changes_the_score (test_v2.TestInsiderActivityAdapter) ... ok
+test_extreme_net_flow_saturates_but_stays_bounded (test_v2.TestInsiderActivityAdapter) ... ok
+test_net_buying_scores_above_neutral (test_v2.TestInsiderActivityAdapter) ... ok
+test_net_selling_scores_below_neutral (test_v2.TestInsiderActivityAdapter) ... ok
+test_no_qualifying_transactions_reports_honestly_not_neutral (test_v2.TestInsiderActivityAdapter) ... ok
+test_sell_weight_is_applied_at_30_percent (test_v2.TestInsiderActivityAdapter) ... ok
+test_unconfigured_stays_unavailable (test_v2.TestInsiderActivityAdapter) ... ok
+test_wired_adapter_joins_investigation_score (test_v2.TestInsiderActivityAdapter) ... ok
+test_custom_flow_adapter_joins_score (test_v2.TestInvestigation) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmpwhsvth0m.db
+ok
+test_direction_flips_macro_factor (test_v2.TestInvestigation) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmpiudmr_a2.db
+ok
+test_sector_rotation_leader_scores_high (test_v2.TestInvestigation) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmpmqgsjque.db
+ok
+test_stub_adapters_excluded_and_coverage_honest (test_v2.TestInvestigation) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmp6os04piq.db
+ok
+test_duplicate_open_deduped_and_calibration (test_v2.TestPaperV2) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmps4f1yd6c.db
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper CLOSE X @ 110 (10.00%, target)
+ok
+test_mark_sets_last_marked_at (test_v2.TestPaperV2) ... 2026-12-07 00:13:36 INFO    atlas_alpha.database: Database ready at /tmp/tmpp5vlx2x1.db
+2026-12-07 00:13:36 INFO    atlas_alpha.paper_trader: Paper OPEN long X @ 100.0
+ok
+test_partial_exit_then_final_target (test_v2.TestPaperV2) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpz0qbzy52.db
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper CLOSE AAPL @ 110.0 (7.50%, target)
+ok
+test_scan_style_null_hypothesis_calls_still_dedupe (test_v2.TestPaperV2)
+Regression guard: scan() never passes hypothesis_id. If this ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpa8k8teu3.db
+ok
+test_stats_computes_win_rate_and_averages_from_closed_trades (test_v2.TestPaperV2) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmptbsrspyb.db
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper OPEN long A @ 100.0
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper CLOSE A @ 105.0 (5.00%, manual)
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper OPEN long B @ 100.0
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper CLOSE B @ 95.0 (-5.00%, manual)
+ok
+test_stats_with_no_closed_trades_returns_zero_count_only (test_v2.TestPaperV2) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpbhrg_cyt.db
+ok
+test_stop_honored (test_v2.TestPaperV2) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmp9ckt598v.db
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper CLOSE X @ 95.0 (-5.00%, stop)
+ok
+test_time_in_trade_days_measures_against_now_while_still_open (test_v2.TestPaperV2) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpdyin_tke.db
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper OPEN long X @ 100.0
+ok
+test_time_in_trade_days_returns_none_for_unknown_trade (test_v2.TestPaperV2) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpyeb0qz71.db
+ok
+test_time_in_trade_days_uses_entry_and_exit_for_closed_trade (test_v2.TestPaperV2) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpkvaq1kzt.db
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper OPEN long X @ 100.0
+2026-12-07 00:13:37 INFO    atlas_alpha.paper_trader: Paper CLOSE X @ 105.0 (5.00%, manual)
+ok
+test_two_hypotheses_open_independent_positions_same_symbol (test_v2.TestPaperV2) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmplfcao_1v.db
+ok
+test_digest_lists_significant_patterns_with_base_rate (test_v2.TestPatternMiner) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmp3pvrgjtt.db
+ok
+test_digest_reports_insufficient_data_below_min_n (test_v2.TestPatternMiner) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpo3_3jcpn.db
+ok
+test_significant_sector_pattern_found (test_v2.TestPatternMiner) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpvuqdrs4t.db
+ok
+test_small_samples_not_reported (test_v2.TestPatternMiner) ... 2026-12-07 00:13:37 INFO    atlas_alpha.database: Database ready at /tmp/tmpj8ciag8e.db
+ok
+test_trader_dimension_pattern_found (test_v2.TestPatternMiner) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmp_2axz3fa.db
+ok
+test_z_test_math (test_v2.TestPatternMiner) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmp1dz2nm14.db
+ok
+test_closed_status_alone_counts_as_evidence (test_v2.TestPreFixQuarantine) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmpg0ae21kd.db
+ok
+test_post_cutoff_row_never_tagged_even_with_evidence (test_v2.TestPreFixQuarantine) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmpi7w0nlu4.db
+ok
+test_pre_cutoff_row_with_evidence_gets_tagged (test_v2.TestPreFixQuarantine) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmpz3qsf_zg.db
+ok
+test_pre_cutoff_row_with_no_evidence_stays_untagged (test_v2.TestPreFixQuarantine) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmp6z04r2cd.db
+ok
+test_real_production_style_row_is_not_tagged (test_v2.TestPreFixQuarantine) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmpu3wgszc0.db
+ok
+test_divergent_replay_leaves_the_quarantine_tag_in_place (test_v2.TestPromoteIfEquivalent) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmp0uuhuof4.db
+2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmplxml1csn.db
+2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmpd8x3b4fx.db
+2026-12-07 00:13:38 INFO    atlas_alpha.paper_trader: Paper CLOSE REPLAY @ 120.0 (20.00%, target)
+ok
+test_equivalent_replay_clears_the_quarantine_tag (test_v2.TestPromoteIfEquivalent) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmpny1os0re.db
+2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmpjapqu2g7.db
+2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmpy5s9p86h.db
+ok
+test_unknown_trade_id_raises (test_v2.TestPromoteIfEquivalent) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmprq27iet1.db
+ok
+test_mismatched_bars_and_ticks_length_raises (test_v2.TestReplayEquivalence) ... ok
+test_tick_beyond_target_is_provably_divergent (test_v2.TestReplayEquivalence) ... 2026-12-07 00:13:38 INFO    atlas_alpha.database: Database ready at /tmp/tmp5ioqd_hf.db
+2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmpz52wm9wg.db
+2026-12-07 00:13:39 INFO    atlas_alpha.paper_trader: Paper CLOSE REPLAY @ 120.0 (20.00%, target)
+ok
+test_tick_inside_existing_range_is_provably_equivalent (test_v2.TestReplayEquivalence) ... 2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmp1pzw1jgo.db
+2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmp57fez_gs.db
+ok
+test_full_lifecycle_deploy (test_v2.TestResearchLab) ... 2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmp2xrwzotk.db
+ok
+test_insufficient_trades_means_waiting_not_revise (test_v2.TestResearchLab) ... 2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmp0c5dvc27.db
+ok
+test_signal_generation_rsi (test_v2.TestResearchLab) ... 2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmpj2mns67x.db
+ok
+test_calibration_and_fp_fn_reported (test_v2.TestSelfEval) ... 2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmp5vsk7adp.db
+ok
+test_conservative_bounded_adjustment (test_v2.TestSelfEval) ... 2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmpqbbcv7mx.db
+ok
+test_no_adjustment_below_minimum_evidence (test_v2.TestSelfEval) ... 2026-12-07 00:13:39 INFO    atlas_alpha.database: Database ready at /tmp/tmpze6dqzua.db
+ok
+test_backtest_uptrend_wins (test_validator.TestBacktesterAndPaper) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmp19ge3p9i.db
+ok
+test_paper_lifecycle (test_validator.TestBacktesterAndPaper) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmp3qvgnz4x.db
+2026-12-07 00:13:40 INFO    atlas_alpha.paper_trader: Paper OPEN long AAPL @ 100.0
+2026-12-07 00:13:40 INFO    atlas_alpha.paper_trader: Paper CLOSE AAPL @ 108.0 (8.00%, target)
+ok
+test_single_unknown_penalized (test_validator.TestConsensus) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmpr7aqzj8n.db
+ok
+test_three_trusted_traders_boost (test_validator.TestConsensus) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmpt2i9dfkw.db
+ok
+test_confirmed_zero_dividend_is_labeled_no_dividend (test_validator.TestDividendYieldWarning) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmpwtogf2_l.db
+ok
+test_missing_dividend_data_is_labeled_unavailable_not_zero (test_validator.TestDividendYieldWarning) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmpchde68pb.db
+ok
+test_real_dividend_yield_warns_neither_way (test_validator.TestDividendYieldWarning) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmpz_iqx_fd.db
+ok
+test_adjustment_bounded (test_validator.TestMemory) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmp2z0gie55.db
+ok
+test_confidence_bounded_and_uptrend_scores_higher (test_validator.TestValidator) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmptdn_c9ye.db
+ok
+test_excluded_sector_zeroes_confidence (test_validator.TestValidator) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmplcuchz2t.db
+ok
+test_genuine_zero_volatility_still_checked_against_ceiling (test_validator.TestVolatilityCeiling) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmpdpacszqi.db
+ok
+test_add_is_idempotent (test_wallet_tracker.TestWalletTrackerCrud) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmp_c4hman_.db
+2026-12-07 00:13:40 INFO    atlas_alpha.wallet_tracker: 0x1234567890abcdef1234567890abcdef12345678 already tracked
+ok
+test_add_then_list (test_wallet_tracker.TestWalletTrackerCrud) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmp087f4njg.db
+ok
+test_remove (test_wallet_tracker.TestWalletTrackerCrud) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmp7lqd5ajy.db
+ok
+test_report_with_no_tracked_wallets (test_wallet_tracker.TestWalletTrackerCrud) ... 2026-12-07 00:13:40 INFO    atlas_alpha.database: Database ready at /tmp/tmpgyfgbjyw.db
+ok
+test_empty_wallet_returns_empty_list (test_wallet_tracker.TestWalletTrackerPositions) ... 2026-12-07 00:13:41 INFO    atlas_alpha.database: Database ready at /tmp/tmpcqmi7lc7.db
+ok
+test_network_failure_returns_empty_list_never_raises (test_wallet_tracker.TestWalletTrackerPositions) ... 2026-12-07 00:13:41 INFO    atlas_alpha.database: Database ready at /tmp/tmp5p64p7rf.db
+2026-12-07 00:13:41 WARNING atlas_alpha.wallet_tracker: Hyperliquid position fetch failed for 0x1234567890abcdef1234567890abcdef12345678: network unreachable
+ok
+test_parses_a_real_position (test_wallet_tracker.TestWalletTrackerPositions) ... 2026-12-07 00:13:41 INFO    atlas_alpha.database: Database ready at /tmp/tmprmlg8qx9.db
+ok
+test_report_includes_position_detail (test_wallet_tracker.TestWalletTrackerPositions) ... 2026-12-07 00:13:41 INFO    atlas_alpha.database: Database ready at /tmp/tmpyp_mt374.db
+ok
+test_zero_size_positions_are_filtered_out (test_wallet_tracker.TestWalletTrackerPositions) ... 2026-12-07 00:13:41 INFO    atlas_alpha.database: Database ready at /tmp/tmplqn34xkq.db
+ok
+
+----------------------------------------------------------------------
+Ran 808 tests in 100.653s
+
+OK
+trades=0 win_rate=None avg=None% dd=None% sharpe=None hold=None bars
+Tracking 0xabc123
+Tracked Wallet Positions
+========================
+
+0xabc123 (test)
+  no open positions
+

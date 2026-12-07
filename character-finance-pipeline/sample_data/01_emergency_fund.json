@@ -1,0 +1,22 @@
+{
+  "id": "01_emergency_fund", "persona": "vesper", "background": "office", "music": "lofi_office",
+  "topic": "emergency fund basics",
+  "hook_text": "How to build your emergency fund (NFA)",
+  "shorts_title": "How to build an emergency fund (your secretary insists)",
+  "hud_bars": ["AFFECTION", "SAVINGS"], "hud_start": {"AFFECTION": 0.5, "SAVINGS": 0.1},
+  "lines": [
+    {"text": "You keep spending my... I mean YOUR money on takeout? And then a flat tire ruins your whole month?", "emotion": "jealous", "keywords": ["YOUR"], "sfx": "pop", "hud": {"AFFECTION": 0.4}},
+    {"text": "Listen to me. You need an emergency fund. Money set aside only for real surprises, like a car repair or a lost job.", "emotion": "smug", "keywords": ["emergency"], "hud": {"SAVINGS": 0.2}},
+    {"text": "Step one: save a small starter cushion first, even five hundred dollars. Step two: grow it to three to six months of basic expenses.", "emotion": "sweet", "keywords": ["starter", "three", "six"], "sfx": "ding", "hud": {"SAVINGS": 0.55}},
+    {"text": "Step three: park it in a separate high-yield savings account at an FDIC-insured bank, so it earns interest and you can't swipe it by accident.", "say": "Step three: park it in a separate high-yield savings account at an F D I C insured bank, so it earns interest and you can't swipe it by accident.", "emotion": "smug", "keywords": ["separate", "FDIC-insured"], "sfx": "sparkle", "hud": {"SAVINGS": 0.8}},
+    {"text": "And no, a sale is not an emergency.", "emotion": "angry", "keywords": ["not"], "sfx": "thud", "hud": {"AFFECTION": 0.3}},
+    {"text": "Follow so I can keep an eye on your wallet. Not financial advice.", "emotion": "sweet", "keywords": ["wallet"], "sfx": "heartbeat", "hud": {"AFFECTION": 0.95}}
+  ],
+  "caption": "A sale is NOT an emergency. 😤 Starter cushion first, then 3 to 6 months of basic expenses, parked somewhere you can't swipe it. What's your emergency fund goal? I'm watching. 👀",
+  "hashtags": ["#emergencyfund", "#savingmoney", "#highyieldsavings", "#financetok"],
+  "sources": [
+    {"claim": "Start an emergency fund small and build it over time", "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"},
+    {"claim": "Common guideline: 3 to 6 months of living expenses", "url": "https://www.investopedia.com/terms/e/emergency_fund.asp"},
+    {"claim": "FDIC insures deposits up to $250,000 per depositor, per insured bank, per ownership category", "url": "https://www.fdic.gov/resources/deposit-insurance"}
+  ]
+}

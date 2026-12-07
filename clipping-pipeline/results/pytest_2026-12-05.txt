@@ -1,0 +1,29 @@
+# pytest run, 2026-12-05, Python 3.10.12, Linux VM
+# command: python -m pytest -v tests
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /tmp/tv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/repo/clipping-pipeline
+collecting ... collected 19 items
+
+tests/test_encode.py::test_bitrate_math PASSED                           [  5%]
+tests/test_encode.py::test_encode_hits_target PASSED                     [ 10%]
+tests/test_encode.py::test_rejects_too_long PASSED                       [ 15%]
+tests/test_encode.py::test_verify_flags_wrong_size PASSED                [ 21%]
+tests/test_rules.py::test_good_post_passes PASSED                        [ 26%]
+tests/test_rules.py::test_missing_hashtag PASSED                         [ 31%]
+tests/test_rules.py::test_hashtag_is_word_bounded PASSED                 [ 36%]
+tests/test_rules.py::test_name_in_overlay_is_enough PASSED               [ 42%]
+tests/test_rules.py::test_hashtag_alone_does_not_count_as_name PASSED    [ 47%]
+tests/test_rules.py::test_platform_not_used PASSED                       [ 52%]
+tests/test_rules.py::test_too_long PASSED                                [ 57%]
+tests/test_rules.py::test_footage_offset_rule PASSED                     [ 63%]
+tests/test_rules.py::test_unknown_source_rejected PASSED                 [ 68%]
+tests/test_rules.py::test_japanese_text_banned PASSED                    [ 73%]
+tests/test_rules.py::test_em_dash_banned PASSED                          [ 78%]
+tests/test_rules.py::test_guard_blocks_cross_campaign_duplicate PASSED   [ 84%]
+tests/test_rules.py::test_guard_blocks_repost_in_same_campaign PASSED    [ 89%]
+tests/test_rules.py::test_hook_must_come_from_transcript PASSED          [ 94%]
+tests/test_rules.py::test_quoted_text_must_be_verbatim PASSED            [100%]
+
+============================= 19 passed in 38.92s ==============================

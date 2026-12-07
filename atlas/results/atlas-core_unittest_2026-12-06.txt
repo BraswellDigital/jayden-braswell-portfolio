@@ -1,0 +1,107 @@
+# unittest run, 2026-12-06, Python 3.10, Linux VM
+# command: python -m unittest discover -s tests -v
+test_defaults_and_dotted_get (test_container_config.TestConfig) ... ok
+test_env_var_override_and_coercion (test_container_config.TestConfig) ... ok
+test_overrides_win_and_require_validates (test_container_config.TestConfig) ... ok
+test_factory_mode_returns_new_instances (test_container_config.TestContainer) ... ok
+test_missing_raises_with_known_keys (test_container_config.TestContainer) ... ok
+test_override_context_restores (test_container_config.TestContainer) ... ok
+test_register_resolve_singleton (test_container_config.TestContainer) ... ok
+test_type_keys_and_dependency_chain (test_container_config.TestContainer) ... ok
+test_create_wires_defaults (test_container_config.TestCoreFacade) ... ok
+test_clean_after_sync_stale_after_edits (test_devflow_autosync.TestDriftCheck) ... ok
+test_missing_doc_is_drift (test_devflow_autosync.TestDriftCheck) ... ok
+test_fingerprint_changes_only_with_source (test_devflow_autosync.TestFingerprintAndMaybeSync) ... ok
+test_maybe_sync_skips_when_unchanged (test_devflow_autosync.TestFingerprintAndMaybeSync) ... ok
+test_check_clean_immediately_after_bootstrap_in_git_repo (test_devflow_autosync.TestGitChickenAndEgg) ... ok
+test_bootstrap_is_one_command_and_idempotent (test_devflow_autosync.TestHookAndBootstrap) ... ok
+test_hook_requires_git_and_never_clobbers (test_devflow_autosync.TestHookAndBootstrap) ... ok
+test_sync_is_idempotent_and_reflects_state_changes (test_devflow_session.TestDocs) ... ok
+test_sync_writes_all_four_docs_with_banner (test_devflow_session.TestDocs) ... ok
+test_shutdown_surfaces_architecture_errors (test_devflow_session.TestLifecycleAutomation) ... ok
+test_startup_warns_when_docs_drifted (test_devflow_session.TestLifecycleAutomation) ... ok
+test_full_loop_two_sessions (test_devflow_session.TestSession)
+Integration: startup -> shutdown(complete) -> startup shows the ... ok
+test_shutdown_completes_objective_and_syncs_everything (test_devflow_session.TestSession) ... ok
+test_shutdown_with_regression_reports_and_does_not_complete (test_devflow_session.TestSession) ... ok
+test_startup_briefing_asks_for_confirmation (test_devflow_session.TestSession) ... ok
+test_git_fields_via_fake_runner (test_devflow_state.TestInspector) ... ok
+test_snapshot_facts (test_devflow_state.TestInspector) ... ok
+test_complete_objective_moves_roadmap_and_logs (test_devflow_state.TestState) ... ok
+test_semver_bump (test_devflow_state.TestState) ... ok
+test_store_roundtrip_and_dod (test_devflow_state.TestState) ... ok
+test_ok_run (test_devflow_state.TestTestRun) ... ok
+test_parses_unittest_output (test_devflow_state.TestTestRun) ... ok
+test_failing_tests_tank_testing_score (test_devflow_validator.TestHealth) ... ok
+test_messy_repo_scores_low_with_recommendations (test_devflow_validator.TestHealth) ... ok
+test_scores_bounded_0_100 (test_devflow_validator.TestHealth) ... ok
+test_type_only_imports_do_not_create_cycles (test_devflow_validator.TestTypeCheckingImports) ... ok
+test_clean_repo_has_no_error_findings (test_devflow_validator.TestValidator) ... ok
+test_cycle_reported_once_with_path (test_devflow_validator.TestValidator) ... ok
+test_detects_all_problem_kinds (test_devflow_validator.TestValidator) ... ok
+test_layering_names_both_layers (test_devflow_validator.TestValidator) ... ok
+test_recommendations_never_empty (test_devflow_validator.TestValidator) ... ok
+test_full_agent_cycle (test_integration.TestEndToEnd) ... {"at": "2026-12-07T00:12:00.543556+00:00", "level": "INFO", "logger": "atlas", "message": "notification dispatched", "channel": "capture", "sent": true, "severity": "info", "title": "Research ready"}
+{"at": "2026-12-07T00:12:00.543576+00:00", "level": "INFO", "logger": "atlas", "message": "task finished", "task": "research", "ok": true, "duration_s": 0.0004, "attempts": 1}
+{"at": "2026-12-07T00:12:00.543809+00:00", "level": "INFO", "logger": "atlas", "message": "notification deduplicated", "dedup_key": "daily-research"}
+{"at": "2026-12-07T00:12:00.543821+00:00", "level": "INFO", "logger": "atlas", "message": "task finished", "task": "research", "ok": true, "duration_s": 0.0001, "attempts": 1}
+ok
+test_api_keys_hashed_verify_revoke (test_market_profiles_auth.TestAuth) ... ok
+test_env_file_parsing (test_market_profiles_auth.TestAuth) ... ok
+test_secrets_env_wins_and_repr_safe (test_market_profiles_auth.TestAuth) ... ok
+test_disk_persistence (test_market_profiles_auth.TestCache) ... ok
+test_stale_if_error (test_market_profiles_auth.TestCache) ... ok
+test_ttl_expiry (test_market_profiles_auth.TestCache) ... ok
+test_capability_routing_and_caching (test_market_profiles_auth.TestMarketRegistry) ... ok
+test_fallback_chain (test_market_profiles_auth.TestMarketRegistry) ... ok
+test_no_provider_for_capability (test_market_profiles_auth.TestMarketRegistry) ... ok
+test_store_save_load_update (test_market_profiles_auth.TestProfiles) ... ok
+test_validation_and_roundtrip (test_market_profiles_auth.TestProfiles) ... ok
+test_execute_query_roundtrip (test_memory.TestDatabase) ... ok
+test_migrator_applies_once_in_order (test_memory.TestDatabase) ... ok
+test_transaction_rolls_back (test_memory.TestDatabase) ... ok
+test_emit_and_filtered_query (test_memory.TestEvents) ... ok
+test_tags_and_semantic_search (test_memory.TestKnowledge) ... ok
+test_cosine_orthogonal_is_zero (test_memory.TestSemantic) ... ok
+test_embedder_normalized_and_deterministic (test_memory.TestSemantic) ... ok
+test_namespaces_isolate_and_forget (test_memory.TestSemantic) ... ok
+test_recall_ranks_related_text_higher (test_memory.TestSemantic) ... ok
+test_versioning_and_retrieval (test_memory.TestSnapshots) ... ok
+test_async_default_offload (test_notifications_ai.TestAI) ... ok
+test_context_assembler_budget_and_reporting (test_notifications_ai.TestAI) ... ok
+test_conversation_window_and_compact (test_notifications_ai.TestAI) ... ok
+test_prompt_versioning_append_only (test_notifications_ai.TestAI) ... ok
+test_provider_registry_default_and_missing (test_notifications_ai.TestAI) ... ok
+test_dedup_window (test_notifications_ai.TestNotifications) ... ok
+test_failed_channel_does_not_break_others (test_notifications_ai.TestNotifications) ... ok
+test_invalid_severity_rejected (test_notifications_ai.TestNotifications) ... ok
+test_push_without_backend_fails_soft (test_notifications_ai.TestNotifications) ... ok
+test_severity_routing (test_notifications_ai.TestNotifications) ... ok
+test_record_and_filtered_query (test_observability_utils.TestAudit) ... ok
+test_error_tracking_buffer (test_observability_utils.TestLogger) ... ok
+test_json_lines_and_fields (test_observability_utils.TestLogger) ... ok
+test_level_filtering (test_observability_utils.TestLogger) ... ok
+test_secret_redaction (test_observability_utils.TestLogger) ... ok
+test_counters_gauges_timers (test_observability_utils.TestMetrics) ... ok
+test_async_retry (test_observability_utils.TestRetry) ... ok
+test_only_listed_exceptions_retried (test_observability_utils.TestRetry) ... ok
+test_sync_retry_success_and_exhaustion (test_observability_utils.TestRetry) ... flaky failed (attempt 1/3): net
+hopeless failed (attempt 1/2): dead
+ok
+test_atomic_json_roundtrip (test_observability_utils.TestUtils) ... ok
+test_currency_format_parse_roundtrip (test_observability_utils.TestUtils) ... ok
+test_time_helpers (test_observability_utils.TestUtils) ... ok
+test_cron_line (test_scheduling.TestExporters) ... ok
+test_launchd_plist_valid_xml (test_scheduling.TestExporters) ... ok
+test_healthy_then_unhealthy_after_failures (test_scheduling.TestHealth) ... ok
+test_staleness_detected (test_scheduling.TestHealth) ... ok
+test_async_task_supported (test_scheduling.TestScheduler) ... ok
+test_disabled_task_never_due (test_scheduling.TestScheduler) ... ok
+test_due_and_interval_semantics (test_scheduling.TestScheduler) ... ok
+test_exhausted_retries_marks_failure (test_scheduling.TestScheduler) ... ok
+test_retry_then_success (test_scheduling.TestScheduler) ... ok
+
+----------------------------------------------------------------------
+Ran 93 tests in 0.099s
+
+OK
