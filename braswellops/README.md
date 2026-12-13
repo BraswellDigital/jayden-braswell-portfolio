@@ -19,8 +19,8 @@ The first live loop ran on my Atlas project in December 2026. Codex wrote a stat
 
 ## Safety
 
-- Credentials, keys, raw financial data, private correspondence and client information are excluded by Git rules.
-- Automated checks verify 131 internal links and 56 Git exclusion rules.
+- Git exclusions use file names and paths to keep sensitive files out, and are paired with manual review of note contents before committing.
+- Dec 10, 2026 foundation checks covered 131 internal links and 56 Git exclusions.
 - Agents that review a project get read-only access to its repository.
 - No paid infrastructure and no background services run on their own.
 
@@ -30,4 +30,4 @@ A small local app (Vite + Three.js) reads the vault's links and renders every no
 
 ## Status
 
-Foundation built and verified, access tested for ChatGPT and Claude, first real handoff and review completed on Atlas. Next: templates refined from the Atlas notes, then status notes for my job search and Braswell Digital.
+Foundation built and verified, access tested for ChatGPT and Claude, and the first real handoff and review completed on Atlas. Templates and the Career/JobPilot and Braswell Digital status notes are complete.
